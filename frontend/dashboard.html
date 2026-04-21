@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coordinator Dashboard — The Ugly Box</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --soil: #1a1208; --clay: #8B4513; --turmeric: #E8A020;
+      --leaf: #4a7c3f; --leaf-light: #6aad5e;
+      --cream: #fdf6e3; --cream-dark: #f5e6c8; --muted: #7a6a50;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--soil); display: flex; height: 100vh; overflow: hidden; }
+
+    .sidebar { width: 240px; flex-shrink: 0; background: var(--soil); color: white; display: flex; flex-direction: column; padding: 24px 0; overflow-y: auto; }
+    .sb-logo { padding: 4px 24px 28px; font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 900; }
+    .sb-logo span { color: var(--turmeric); }
+    .sb-section { padding: 0 16px; margin-bottom: 8px; }
+    .sb-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.3); padding: 0 8px; margin-bottom: 6px; }
+    .sb-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; cursor: pointer; transition: background 0.15s; color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+    .sb-item:hover { background: rgba(255,255,255,0.06); color: white; }
+    .sb-item.active { background: var(--leaf); color: white; }
+    .sb-icon { font-size: 1rem; width: 20px; text-align: center; }
+    .sb-badge { margin-left: auto; background: var(--turmeric); color: var(--soil); font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 100px; }
+    .sb-bottom { margin: auto 0 0; padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .sb-status { font-size: 0.82rem; font-weight: 600; color: var(--turmeric); display: flex; align-items: center; gap: 6px; }
+    .sb-status::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .main { flex: 1; overflow-y: auto; }
+    .topbar { padding: 20px 40px; background: white; border-bottom: 1px solid rgba(139,69,19,0.1); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+    .topbar h1 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 900; }
+    .topbar-actions { display: flex; gap: 12px; align-items: center; }
+    .btn { padding: 9px 20px; border-radius: 100px; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--leaf); color: white; }
+    .btn-primary:hover { background: var(--leaf-light); }
+    .btn-outline { border: 1.5px solid rgba(139,69,19,0.2); background: none; color: var(--soil); }
+    .btn-outline:hover { background: var(--cream-dark); }
+    .btn-wa { background: #25D366; color: white; }
+    .refresh-btn { background: none; border: 1.5px solid rgba(139,69,19,0.2); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 0.8rem; color: var(--muted); }
+    .refresh-btn:hover { background: var(--cream-dark); }
+
+    .content { padding: 32px 40px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: white; border-radius: 14px; padding: 24px; border: 1px solid rgba(139,69,19,0.08); }
+    .sc-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; }
+    .sc-num { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 900; line-height: 1; color: var(--soil); }
+    .sc-num.green { color: var(--leaf); }
+    .sc-num.turmeric { color: var(--turmeric); }
+    .sc-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+    .table-card { background: white; border-radius: 14px; border: 1px solid rgba(139,69,19,0.08); overflow: hidden; margin-bottom: 24px; }
+    .table-header { padding: 20px 24px; border-bottom: 1px solid rgba(139,69,19,0.08); display: flex; align-items: center; justify-content: space-between; }
+    .table-header h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 12px 24px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; text-align: left; background: var(--cream); }
+    td { padding: 14px 24px; font-size: 0.88rem; border-bottom: 1px solid rgba(139,69,19,0.06); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(253,246,227,0.5); }
+
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; }
+    .badge-new { background: rgba(232,160,32,0.15); color: var(--clay); }
+    .badge-confirmed { background: rgba(74,124,63,0.15); color: var(--leaf); }
+    .badge-paid { background: rgba(74,124,63,0.2); color: var(--leaf); }
+    .badge-pending { background: rgba(139,69,19,0.1); color: var(--muted); }
+
+    .action-btn { padding: 6px 14px; border-radius: 100px; border: 1.5px solid rgba(139,69,19,0.2); background: none; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; cursor: pointer; transition: all 0.2s; margin-right: 6px; }
+    .action-btn:hover { background: var(--leaf); border-color: var(--leaf); color: white; }
+    .action-btn.wa:hover { background: #25D366; border-color: #25D366; color: white; }
+
+    .empty-state { padding: 60px; text-align: center; }
+    .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+    .empty-state p { color: var(--muted); font-size: 0.92rem; }
+
+    .loading { padding: 40px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    .earnings-hero { background: var(--soil); border-radius: 16px; padding: 32px; color: white; margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+    .eh-item h3 { color: rgba(255,255,255,0.5); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; font-weight: 500; }
+    .eh-item .big { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 900; color: var(--turmeric); }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; height: auto; overflow: auto; }
+      .sidebar { width: 100%; height: auto; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .content { padding: 20px; }
+      .topbar { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="sb-logo">Ugly<span>Box</span> HQ</div>
+  <div class="sb-section">
+    <div class="sb-label">Dashboard</div>
+    <div class="sb-item active" onclick="showTab('overview',this)"><span class="sb-icon">📊</span> Overview</div>
+    <div class="sb-item" onclick="showTab('farmers',this)"><span class="sb-icon">🌾</span> Farmer Submissions <span class="sb-badge" id="farmerBadge">0</span></div>
+    <div class="sb-item" onclick="showTab('buyers',this)"><span class="sb-icon">📦</span> Buyer Orders <span class="sb-badge" id="buyerBadge">0</span></div>
+    <div class="sb-item" onclick="showTab('earnings',this)"><span class="sb-icon">💵</span> Earnings Ledger</div>
+  </div>
+  <div class="sb-bottom">
+    <div style="font-size:0.7rem;color:rgba(255,255,255,0.4);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em;">Live Backend</div>
+    <div class="sb-status" id="connectionStatus">Connecting...</div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <h1 id="pageTitle">Weekly Overview</h1>
+    <div class="topbar-actions">
+      <button class="refresh-btn" onclick="loadAll()">⟳ Refresh</button>
+      <button class="btn btn-wa" onclick="broadcastWhatsApp()">📢 Broadcast to Buyers</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <div class="tab-content active" id="tab-overview">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="sc-label">Farmers registered</div><div class="sc-num green" id="statFarmers">—</div><div class="sc-sub">Submissions this week</div></div>
+        <div class="stat-card"><div class="sc-label">Buyer orders</div><div class="sc-num turmeric" id="statBuyers">—</div><div class="sc-sub">Boxes booked</div></div>
+        <div class="stat-card"><div class="sc-label">Total produce</div><div class="sc-num" id="statKg">—</div><div class="sc-sub">Listed this week</div></div>
+        <div class="stat-card"><div class="sc-label">Farmer earnings</div><div class="sc-num green" id="statEarnings">—</div><div class="sc-sub">This Thursday payout</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" id="overviewTables">
+        <div class="loading">Loading data from database...</div>
+      </div>
+    </div>
+
+    <!-- FARMERS -->
+    <div class="tab-content" id="tab-farmers">
+      <div class="table-card">
+        <div class="table-header"><h3>Farmer Submissions</h3><span id="farmerCount" style="color:var(--muted);font-size:0.85rem;">Loading...</span></div>
+        <div id="farmersTableBody"><div class="loading">Loading from database...</div></div>
+      </div>
+    </div>
+
+    <!-- BUYERS -->
+    <div class="tab-content" id="tab-buyers">
+      <div class="table-card">
+        <div class="table-header"><h3>Buyer Orders</h3><span id="buyerCount" style="color:var(--muted);font-size:0.85rem;">Loading...</span></div>
+        <div id="buyersTableBody"><div class="loading">Loading from database...</div></div>
+      </div>
+    </div>
+
+    <!-- EARNINGS -->
+    <div class="tab-content" id="tab-earnings">
+      <div class="earnings-hero">
+        <div class="eh-item"><h3>Total farmer payout</h3><div class="big" id="totalPayout">—</div></div>
+        <div class="eh-item"><h3>Total buyer revenue</h3><div class="big" id="totalRevenue">—</div></div>
+        <div class="eh-item"><h3>Coordinator commission</h3><div class="big" id="totalCommission">—</div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-header"><h3>Per-Farmer Earnings Ledger</h3></div>
+        <div id="earningsTable"><div class="loading">Loading...</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const API = 'http://localhost:4000';
+  let allFarmers = [], allBuyers = [];
+
+  async function loadAll() {
+    try {
+      const [fRes, oRes] = await Promise.all([
+        fetch(`${API}/api/farmers`),
+        fetch(`${API}/api/orders`)
+      ]);
+      if (!fRes.ok || !oRes.ok) throw new Error('Server error');
+      allFarmers = await fRes.json();
+      allBuyers = await oRes.json();
+      document.getElementById('connectionStatus').textContent = 'Connected ✓';
+      renderAll();
+    } catch (e) {
+      document.getElementById('connectionStatus').textContent = 'Offline — start backend';
+      document.getElementById('connectionStatus').style.color = '#ff6b6b';
+    }
+  }
+
+  function renderAll() {
+    const totalKg = allFarmers.reduce((s, f) => s + (f.quantity || 0), 0);
+    const totalEarnings = allFarmers.reduce((s, f) => s + (f.earnings || 0), 0);
+    const totalRevenue = allBuyers.reduce((s, b) => s + (b.total || 0), 0);
+    const commission = Math.round(totalRevenue * 0.05);
+
+    // Badges & stats
+    document.getElementById('farmerBadge').textContent = allFarmers.length;
+    document.getElementById('buyerBadge').textContent = allBuyers.length;
+    document.getElementById('farmerCount').textContent = allFarmers.length + ' submissions';
+    document.getElementById('buyerCount').textContent = allBuyers.length + ' orders';
+    document.getElementById('statFarmers').textContent = allFarmers.length;
+    document.getElementById('statBuyers').textContent = allBuyers.length;
+    document.getElementById('statKg').textContent = totalKg + ' kg';
+    document.getElementById('statEarnings').textContent = '₹' + totalEarnings.toLocaleString('en-IN');
+    document.getElementById('totalPayout').textContent = '₹' + totalEarnings.toLocaleString('en-IN');
+    document.getElementById('totalRevenue').textContent = '₹' + totalRevenue.toLocaleString('en-IN');
+    document.getElementById('totalCommission').textContent = '₹' + commission.toLocaleString('en-IN');
+
+    renderFarmersTable();
+    renderBuyersTable();
+    renderOverview();
+    renderEarnings();
+  }
+
+  function renderFarmersTable() {
+    const el = document.getElementById('farmersTableBody');
+    if (allFarmers.length === 0) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-icon">🌾</div><p>No farmer submissions yet. Share the farmer portal link to get started.</p></div>';
+      return;
+    }
+    el.innerHTML = `<table><thead><tr>
+      <th>ID</th><th>Farmer</th><th>Location</th><th>Produce</th>
+      <th>Qty</th><th>Earnings</th><th>Status</th><th>Actions</th>
+    </tr></thead><tbody>
+      ${allFarmers.map(f => `<tr>
+        <td style="font-family:'Fraunces',serif;font-weight:700;color:var(--leaf);font-size:0.82rem">${f.reg_id}</td>
+        <td><strong>${f.name}</strong><br><span style="color:var(--muted);font-size:0.75rem">+91 ${f.phone}</span></td>
+        <td style="font-size:0.82rem">${f.village}, ${f.district}</td>
+        <td style="font-size:0.82rem">${f.produce}</td>
+        <td><strong>${f.quantity} kg</strong></td>
+        <td style="font-family:'Fraunces',serif;color:var(--leaf);font-weight:700;font-size:1.1rem">₹${f.earnings.toLocaleString('en-IN')}</td>
+        <td><span class="badge ${f.status === 'paid' ? 'badge-paid' : f.status === 'confirmed' ? 'badge-confirmed' : 'badge-new'}">${f.status === 'paid' ? '✓ Paid' : f.status === 'confirmed' ? 'Confirmed' : 'New ✨'}</span></td>
+        <td>
+          ${f.status === 'new' ? `<button class="action-btn" onclick="updateFarmer('${f.id}','confirmed')">Confirm</button>` : ''}
+          ${f.status === 'confirmed' ? `<button class="action-btn" onclick="updateFarmer('${f.id}','paid')">Mark Paid</button>` : ''}
+          <button class="action-btn wa" onclick="waFarmer('${f.phone}','${f.name}','${f.reg_id}','${f.village}','${f.earnings}')">WhatsApp</button>
+        </td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  }
+
+  function renderBuyersTable() {
+    const el = document.getElementById('buyersTableBody');
+    if (allBuyers.length === 0) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-icon">📦</div><p>No buyer orders yet. Share the buyer portal link.</p></div>';
+      return;
+    }
+    el.innerHTML = `<table><thead><tr>
+      <th>ID</th><th>Contact</th><th>Type</th><th>Box</th><th>Qty</th><th>Total</th><th>Saving</th><th>Address</th><th>Actions</th>
+    </tr></thead><tbody>
+      ${allBuyers.map(b => `<tr>
+        <td style="font-family:'Fraunces',serif;font-weight:700;color:var(--turmeric);font-size:0.82rem">${b.order_id}</td>
+        <td><strong>${b.name}</strong><br><span style="color:var(--muted);font-size:0.75rem">+91 ${b.phone}</span></td>
+        <td><span class="badge badge-pending" style="font-size:0.7rem">${b.buyer_type}</span></td>
+        <td style="font-size:0.82rem">${b.box_name}</td>
+        <td><strong>${b.quantity}</strong></td>
+        <td style="font-family:'Fraunces',serif;font-weight:700">₹${b.total.toLocaleString('en-IN')}</td>
+        <td style="color:var(--leaf);font-weight:600">₹${b.saving.toLocaleString('en-IN')}</td>
+        <td style="font-size:0.78rem">${b.address}, ${b.pincode}</td>
+        <td><button class="action-btn wa" onclick="waBuyer('${b.phone}','${b.name}','${b.order_id}','${b.quantity}','${b.box_name}','${b.address}','${b.total}')">WhatsApp</button></td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  }
+
+  function renderOverview() {
+    document.getElementById('overviewTables').innerHTML = `
+      <div class="table-card">
+        <div class="table-header"><h3>Recent Farmers</h3></div>
+        ${allFarmers.length === 0
+          ? '<div class="empty-state"><div class="empty-icon">🌾</div><p>No submissions yet.</p></div>'
+          : `<table><thead><tr><th>Farmer</th><th>Produce</th><th>Qty</th><th>Earnings</th></tr></thead><tbody>
+            ${allFarmers.slice(0,5).map(f => `<tr>
+              <td><strong>${f.name}</strong><br><span style="font-size:0.75rem;color:var(--muted)">${f.village}</span></td>
+              <td style="font-size:0.82rem">${f.produce}</td>
+              <td>${f.quantity}kg</td>
+              <td style="color:var(--leaf);font-weight:700;font-family:'Fraunces',serif">₹${f.earnings.toLocaleString('en-IN')}</td>
+            </tr>`).join('')}
+          </tbody></table>`}
+      </div>
+      <div class="table-card">
+        <div class="table-header"><h3>Recent Buyer Orders</h3></div>
+        ${allBuyers.length === 0
+          ? '<div class="empty-state"><div class="empty-icon">📦</div><p>No orders yet.</p></div>'
+          : `<table><thead><tr><th>Buyer</th><th>Box</th><th>Qty</th><th>Total</th></tr></thead><tbody>
+            ${allBuyers.slice(0,5).map(b => `<tr>
+              <td><strong>${b.name}</strong><br><span style="font-size:0.75rem;color:var(--muted)">${b.buyer_type}</span></td>
+              <td style="font-size:0.82rem">${b.box_name}</td>
+              <td>${b.quantity}</td>
+              <td style="color:var(--turmeric);font-weight:700;font-family:'Fraunces',serif">₹${b.total.toLocaleString('en-IN')}</td>
+            </tr>`).join('')}
+          </tbody></table>`}
+      </div>`;
+  }
+
+  function renderEarnings() {
+    const el = document.getElementById('earningsTable');
+    if (allFarmers.length === 0) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-icon">💵</div><p>No farmer data yet.</p></div>';
+      return;
+    }
+    el.innerHTML = `<table><thead><tr>
+      <th>Farmer</th><th>Location</th><th>Produce</th><th>Qty</th><th>Earnings</th><th>Payment</th><th>Status</th>
+    </tr></thead><tbody>
+      ${allFarmers.map(f => `<tr>
+        <td><strong>${f.name}</strong></td>
+        <td>${f.village}, ${f.district}</td>
+        <td>${f.produce}</td>
+        <td>${f.quantity} kg</td>
+        <td style="font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--leaf)">₹${f.earnings.toLocaleString('en-IN')}</td>
+        <td style="font-size:0.82rem">${f.payment_method}</td>
+        <td><span class="badge ${f.status === 'paid' ? 'badge-paid' : 'badge-pending'}">${f.status === 'paid' ? '✓ Paid' : 'Pending'}</span></td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  }
+
+  async function updateFarmer(id, status) {
+    try {
+      await fetch(`${API}/api/farmers/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      loadAll();
+    } catch (e) { alert('Could not update. Check backend.'); }
+  }
+
+  function waFarmer(phone, name, regId, village, earnings) {
+    const msg = encodeURIComponent(`Hi ${name}! Your produce listing (${regId}) is confirmed. We will pick up from ${village} on Thursday morning between 7–9am. You will receive ₹${earnings} by Thursday evening. — The Ugly Box`);
+    window.open(`https://wa.me/91${phone}?text=${msg}`);
+  }
+
+  function waBuyer(phone, name, orderId, qty, box, address, total) {
+    const msg = encodeURIComponent(`Hi ${name}! Your Ugly Box order (${orderId}) is confirmed. We will deliver ${qty}x ${box} to ${address} on Thursday morning between 8–11am. Total to pay on delivery: ₹${total}. — The Ugly Box`);
+    window.open(`https://wa.me/91${phone}?text=${msg}`);
+  }
+
+  function broadcastWhatsApp() {
+    if (allBuyers.length === 0) { alert('No buyers yet to broadcast to.'); return; }
+    const msg = `🥦 The Ugly Box — This Week's Delivery\n\nHello! Your weekly vegetable box is confirmed for Thursday delivery.\n\nFarm-fresh from Kolar, nutritionally identical — just a different shape.\n\nYour coordinator will contact you with the exact delivery window.\n\n— The Ugly Box Team`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg));
+  }
+
+  function showTab(name, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    el.classList.add('active');
+    const titles = { overview:'Weekly Overview', farmers:'Farmer Submissions', buyers:'Buyer Orders', earnings:'Earnings Ledger' };
+    document.getElementById('pageTitle').textContent = titles[name];
+  }
+
+  // Load on start, refresh every 30 seconds
+  loadAll();
+  setInterval(loadAll, 30000);
+</script>
+</body>
+</html>

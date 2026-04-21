@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buyer Portal — The Ugly Box</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --soil: #1a1208; --clay: #8B4513; --turmeric: #E8A020;
+      --leaf: #4a7c3f; --leaf-light: #6aad5e;
+      --cream: #fdf6e3; --cream-dark: #f5e6c8; --muted: #7a6a50;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--soil); min-height: 100vh; }
+    nav { padding: 18px 48px; display: flex; align-items: center; justify-content: space-between; background: var(--turmeric); position: sticky; top: 0; z-index: 100; }
+    .nav-logo { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 900; color: var(--soil); text-decoration: none; }
+    .nav-back { color: rgba(26,18,8,0.7); font-size: 0.85rem; text-decoration: none; }
+    .nav-back:hover { color: var(--soil); }
+
+    .hero { background: var(--soil); padding: 72px 64px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: 3.4rem; font-weight: 900; color: var(--cream); line-height: 1.0; }
+    .hero h1 em { color: var(--turmeric); font-style: italic; }
+    .hero p { color: rgba(253,246,227,0.6); font-size: 1rem; line-height: 1.7; margin-top: 16px; }
+    .this-week { background: rgba(255,255,255,0.06); border-radius: 20px 20px 0 0; padding: 28px 32px 0; }
+    .tw-label { color: rgba(253,246,227,0.5); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
+    .tw-items { display: flex; gap: 16px; flex-wrap: wrap; padding-bottom: 28px; }
+    .tw-item { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
+    .tw-item .emoji { font-size: 1.5rem; }
+    .tw-item .name { color: white; font-size: 0.88rem; font-weight: 500; }
+    .tw-item .qty { color: rgba(255,255,255,0.5); font-size: 0.75rem; }
+
+    main { padding: 64px; display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: start; }
+    h2 { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 32px; }
+
+    .box-options { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .box-option { border: 1.5px solid rgba(139,69,19,0.2); border-radius: 16px; padding: 24px 28px; cursor: pointer; transition: all 0.2s; background: white; display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; }
+    .box-option:hover { border-color: var(--turmeric); }
+    .box-option.selected { border-color: var(--turmeric); background: #fff8ed; box-shadow: 0 0 0 4px rgba(232,160,32,0.1); }
+    .box-radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(139,69,19,0.3); display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+    .box-option.selected .box-radio { border-color: var(--turmeric); background: var(--turmeric); }
+    .box-option.selected .box-radio::after { content: '✓'; color: white; font-size: 0.75rem; }
+    .box-info .box-name { font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+    .box-info .box-desc { font-size: 0.82rem; color: var(--muted); }
+    .box-price { text-align: right; }
+    .box-price .price { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 900; color: var(--soil); }
+    .box-price .was { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; margin-top: 2px; }
+    .box-price .save { font-size: 0.75rem; color: var(--leaf); font-weight: 600; }
+
+    .qty-picker { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+    .qty-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(139,69,19,0.2); background: white; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-family: inherit; }
+    .qty-btn:hover { background: var(--turmeric); border-color: var(--turmeric); color: white; }
+    .qty-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; min-width: 40px; text-align: center; }
+    .qty-label { color: var(--muted); font-size: 0.85rem; }
+
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    input, select { width: 100%; padding: 13px 16px; border: 1.5px solid rgba(139,69,19,0.2); border-radius: 10px; background: white; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--soil); outline: none; transition: border-color 0.2s; }
+    input:focus, select:focus { border-color: var(--turmeric); }
+
+    .order-sidebar { position: sticky; top: 90px; background: var(--soil); border-radius: 20px; padding: 32px; color: var(--cream); }
+    .os-title { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 900; margin-bottom: 24px; }
+    .os-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .os-label { color: rgba(253,246,227,0.6); font-size: 0.85rem; }
+    .os-val { font-weight: 600; font-size: 0.95rem; }
+    .os-val.turmeric { color: var(--turmeric); font-family: 'Fraunces', serif; font-size: 1.2rem; }
+    .os-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 16px 0; }
+    .os-total { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; color: var(--turmeric); margin: 12px 0; }
+    .os-saving { background: var(--leaf); border-radius: 8px; padding: 10px 14px; text-align: center; font-size: 0.82rem; margin-bottom: 20px; }
+    .btn { width: 100%; padding: 16px; border-radius: 100px; border: none; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .btn-order { background: var(--turmeric); color: var(--soil); }
+    .btn-order:hover { background: #f5b030; }
+    .btn-order:disabled { opacity: 0.6; cursor: not-allowed; }
+    .trust-line { text-align: center; font-size: 0.75rem; color: rgba(253,246,227,0.5); margin-top: 12px; }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(26,18,8,0.8); z-index: 200; align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: var(--cream); border-radius: 24px; padding: 48px; max-width: 480px; width: 90%; text-align: center; animation: fadeUp 0.4s ease; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+    .modal-icon { font-size: 3.5rem; margin-bottom: 16px; }
+    .modal h2 { font-family: 'Fraunces', serif; font-size: 2.2rem; font-weight: 900; margin-bottom: 12px; }
+    .modal p { color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+    .order-id { background: var(--cream-dark); border-radius: 12px; padding: 16px; margin-bottom: 24px; }
+    .order-id span { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .order-id strong { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--leaf); }
+    .wa-btn { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: white; padding: 14px 28px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 0.95rem; margin-bottom: 16px; }
+    .modal-close { color: var(--muted); font-size: 0.85rem; text-decoration: none; cursor: pointer; background: none; border: none; font-family: inherit; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 24px 0; }
+      main { grid-template-columns: 1fr; padding: 40px 24px; }
+      .order-sidebar { position: static; }
+      nav { padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">📦 The Ugly Box</a>
+  <a href="index.html" class="nav-back">← Back to Home</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Real food.<br><em>Honest</em><br>prices.</h1>
+    <p>Same vegetables from the same farms. 40% cheaper because the shape isn't "perfect". Delivered to your hostel or apartment every Thursday.</p>
+  </div>
+  <div class="this-week">
+    <div class="tw-label">Available this week (Thursday delivery)</div>
+    <div class="tw-items">
+      <div class="tw-item"><span class="emoji">🍅</span><div><div class="name">Tomatoes</div><div class="qty">~80kg</div></div></div>
+      <div class="tw-item"><span class="emoji">🥕</span><div><div class="name">Carrots</div><div class="qty">~40kg</div></div></div>
+      <div class="tw-item"><span class="emoji">🧅</span><div><div class="name">Onions</div><div class="qty">~60kg</div></div></div>
+      <div class="tw-item"><span class="emoji">🫑</span><div><div class="name">Capsicum</div><div class="qty">~25kg</div></div></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div>
+    <h2>Choose your box</h2>
+    <p class="sub">All boxes contain a curated mix of that week's available produce. Always seasonal, always fresh.</p>
+
+    <div class="box-options">
+      <div class="box-option selected" onclick="selectBox(this,'Starter Box (4kg)',190,320)">
+        <div class="box-radio"></div>
+        <div class="box-info"><div class="box-name">🥗 Starter Box</div><div class="box-desc">4kg mixed — ideal for 2–4 people or a small family</div></div>
+        <div class="box-price"><div class="price">₹190</div><div class="was">₹320 market</div><div class="save">Save ₹130</div></div>
+      </div>
+      <div class="box-option" onclick="selectBox(this,'Family Box (8kg)',380,640)">
+        <div class="box-radio"></div>
+        <div class="box-info"><div class="box-name">🏡 Family Box</div><div class="box-desc">8kg mixed — best for a family of 5–8 or a small hostel wing</div></div>
+        <div class="box-price"><div class="price">₹380</div><div class="was">₹640 market</div><div class="save">Save ₹260</div></div>
+      </div>
+      <div class="box-option" onclick="selectBox(this,'Mess Box (20kg)',950,1600)">
+        <div class="box-radio"></div>
+        <div class="box-info"><div class="box-name">🏢 Mess Box</div><div class="box-desc">20kg bulk — hostel messes, PGs, and community kitchens</div></div>
+        <div class="box-price"><div class="price">₹950</div><div class="was">₹1,600 market</div><div class="save">Save ₹650</div></div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:8px;"><label>Number of boxes</label></div>
+    <div class="qty-picker">
+      <button class="qty-btn" onclick="changeQty(-1)">−</button>
+      <span class="qty-num" id="qtyNum">1</span>
+      <button class="qty-btn" onclick="changeQty(1)">+</button>
+      <span class="qty-label">boxes per week</span>
+    </div>
+
+    <h2 style="margin-bottom:8px;">Delivery details</h2>
+    <p class="sub">We deliver to your location every Thursday morning.</p>
+    <div class="form-group"><label>Contact Person Name</label><input type="text" id="buyerName" placeholder="e.g. Priya Sharma"/></div>
+    <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="buyerPhone" placeholder="10-digit mobile number" maxlength="10"/></div>
+    <div class="form-group">
+      <label>Buyer Type</label>
+      <select id="buyerType" onchange="updateSidebar()">
+        <option>Hostel / PG</option><option>Apartment / RWA</option>
+        <option>Community Kitchen</option><option>Restaurant / Canteen</option>
+        <option>Individual Family</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Delivery Address (Bengaluru)</label><input type="text" id="buyerAddress" placeholder="Street, landmark, area — e.g. Near BEL Circle, Rajajinagar"/></div>
+    <div class="form-group"><label>Pincode</label><input type="text" id="buyerPincode" placeholder="e.g. 560010" maxlength="6"/></div>
+  </div>
+
+  <div class="order-sidebar">
+    <div class="os-title">Your Order</div>
+    <div class="os-row"><span class="os-label">Box type</span><span class="os-val" id="sidebarBox">Starter Box (4kg)</span></div>
+    <div class="os-row"><span class="os-label">Quantity</span><span class="os-val" id="sidebarQty">1 box</span></div>
+    <div class="os-row"><span class="os-label">Price per box</span><span class="os-val turmeric" id="sidebarPPB">₹190</span></div>
+    <hr class="os-divider">
+    <div class="os-row"><span class="os-label">Market price</span><span class="os-val" id="sidebarMarket" style="text-decoration:line-through;opacity:0.5">₹320</span></div>
+    <div class="os-row"><span class="os-label">Total</span><div class="os-total" id="sidebarTotal">₹190</div></div>
+    <div class="os-saving" id="sidebarSaving">You save ₹130 this week 🎉</div>
+    <button class="btn btn-order" id="orderBtn" onclick="placeOrder()">Place Order →</button>
+    <div class="trust-line">Weekly recurring · Cancel anytime · WhatsApp confirmation</div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-icon">📦</div>
+    <h2>Order confirmed!</h2>
+    <p>Your weekly Ugly Box is saved to our system. The coordinator will send a WhatsApp confirmation by Wednesday with exact delivery time.</p>
+    <div class="order-id"><span>Your Order ID</span><strong id="orderIdDisplay">UB-B-0000</strong></div>
+    <a id="buyerWaBtn" class="wa-btn" href="#" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Message coordinator on WhatsApp
+    </a><br>
+    <button class="modal-close" onclick="document.getElementById('successModal').classList.remove('show');window.location.href='index.html'">← Back to homepage</button>
+  </div>
+</div>
+
+<script>
+  const API = 'http://localhost:4000';
+  let selectedBoxName = 'Starter Box (4kg)', selectedPrice = 190, selectedMarket = 320, qty = 1;
+
+  function selectBox(el, name, price, market) {
+    document.querySelectorAll('.box-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedBoxName = name; selectedPrice = price; selectedMarket = market;
+    updateSidebar();
+  }
+  function changeQty(delta) {
+    qty = Math.max(1, Math.min(10, qty + delta));
+    document.getElementById('qtyNum').textContent = qty;
+    updateSidebar();
+  }
+  function updateSidebar() {
+    const total = selectedPrice * qty, market = selectedMarket * qty, saving = market - total;
+    document.getElementById('sidebarBox').textContent = selectedBoxName;
+    document.getElementById('sidebarQty').textContent = qty + ' box' + (qty > 1 ? 'es' : '');
+    document.getElementById('sidebarPPB').textContent = '₹' + selectedPrice.toLocaleString('en-IN');
+    document.getElementById('sidebarMarket').textContent = '₹' + market.toLocaleString('en-IN');
+    document.getElementById('sidebarTotal').textContent = '₹' + total.toLocaleString('en-IN');
+    document.getElementById('sidebarSaving').textContent = `You save ₹${saving.toLocaleString('en-IN')} this week 🎉`;
+  }
+
+  async function placeOrder() {
+    const name = document.getElementById('buyerName').value.trim();
+    const phone = document.getElementById('buyerPhone').value.trim();
+    const address = document.getElementById('buyerAddress').value.trim();
+    const pincode = document.getElementById('buyerPincode').value.trim();
+    const type = document.getElementById('buyerType').value;
+    if (!name || !phone || !address || !pincode) { alert('Please fill in all delivery details.'); return; }
+    if (phone.length !== 10) { alert('Please enter a valid 10-digit phone number.'); return; }
+
+    const btn = document.getElementById('orderBtn');
+    btn.disabled = true; btn.textContent = 'Placing order...';
+
+    const orderId = 'UB-B-' + Date.now().toString().slice(-4);
+    try {
+      const res = await fetch(`${API}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          order_id: orderId, name, phone, address, pincode,
+          buyer_type: type, box_name: selectedBoxName,
+          quantity: qty, total: selectedPrice * qty,
+          saving: (selectedMarket - selectedPrice) * qty,
+          status: 'pending'
+        })
+      });
+      if (!res.ok) throw new Error('Server error');
+      document.getElementById('orderIdDisplay').textContent = orderId;
+      const msg = encodeURIComponent(`Hi! I'm ${name}, a ${type}. I've ordered ${qty}x ${selectedBoxName} (Order: ${orderId}). Delivery: ${address}, ${pincode}. Please confirm Thursday delivery!`);
+      document.getElementById('buyerWaBtn').href = `https://wa.me/919999999999?text=${msg}`;
+      document.getElementById('successModal').classList.add('show');
+    } catch (err) {
+      alert('Could not place order. Make sure the backend server is running.');
+      btn.disabled = false; btn.textContent = 'Place Order →';
+    }
+  }
+</script>
+</body>
+</html>
