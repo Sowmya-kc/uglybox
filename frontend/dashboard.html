@@ -14,6 +14,26 @@
     }
     body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--soil); display: flex; height: 100vh; overflow: hidden; }
 
+    /* ── LANGUAGE BAR ── */
+    .lang-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      background: rgba(26,18,8,0.97); padding: 6px 20px;
+      display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+      border-bottom: 1px solid rgba(232,160,32,0.2);
+    }
+    .lang-bar span { color: rgba(255,255,255,0.4); font-size: 12px; margin-right: 4px; }
+    .lang-btn {
+      padding: 3px 14px; border-radius: 20px; border: 1.5px solid var(--turmeric);
+      font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .lang-btn.active { background: var(--turmeric); color: var(--soil); }
+    .lang-btn:not(.active) { background: transparent; color: var(--turmeric); }
+    .lang-btn:not(.active):hover { background: rgba(232,160,32,0.1); }
+
+    /* push content below the lang bar */
+    body { padding-top: 36px; }
+
     .sidebar { width: 240px; flex-shrink: 0; background: var(--soil); color: white; display: flex; flex-direction: column; padding: 24px 0; overflow-y: auto; }
     .sb-logo { padding: 4px 24px 28px; font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 900; }
     .sb-logo span { color: var(--turmeric); }
@@ -93,27 +113,52 @@
   </style>
 </head>
 <body>
+
+<!-- ══════════════════════════════════════════
+     LANGUAGE TOGGLE BAR (fixed at top)
+     ══════════════════════════════════════════ -->
+<div class="lang-bar">
+  <span>Language / ಭಾಷೆ</span>
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+  <button class="lang-btn"        id="btn-kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
+</div>
+
 <div class="sidebar">
   <div class="sb-logo">Ugly<span>Box</span> HQ</div>
   <div class="sb-section">
     <div class="sb-label">Dashboard</div>
-    <div class="sb-item active" onclick="showTab('overview',this)"><span class="sb-icon">📊</span> Overview</div>
-    <div class="sb-item" onclick="showTab('farmers',this)"><span class="sb-icon">🌾</span> Farmer Submissions <span class="sb-badge" id="farmerBadge">0</span></div>
-    <div class="sb-item" onclick="showTab('buyers',this)"><span class="sb-icon">📦</span> Buyer Orders <span class="sb-badge" id="buyerBadge">0</span></div>
-    <div class="sb-item" onclick="showTab('earnings',this)"><span class="sb-icon">💵</span> Earnings Ledger</div>
+    <!-- data-lang tags on the sidebar items -->
+    <div class="sb-item active" onclick="showTab('overview',this)">
+      <span class="sb-icon">📊</span>
+      <span data-lang="tab-overview">Overview</span>
+    </div>
+    <div class="sb-item" onclick="showTab('farmers',this)">
+      <span class="sb-icon">🌾</span>
+      <span data-lang="tab-farmers">Farmer Submissions</span>
+      <span class="sb-badge" id="farmerBadge">0</span>
+    </div>
+    <div class="sb-item" onclick="showTab('buyers',this)">
+      <span class="sb-icon">📦</span>
+      <span data-lang="tab-buyers">Buyer Orders</span>
+      <span class="sb-badge" id="buyerBadge">0</span>
+    </div>
+    <div class="sb-item" onclick="showTab('earnings',this)">
+      <span class="sb-icon">💵</span>
+      <span data-lang="tab-earnings">Earnings Ledger</span>
+    </div>
   </div>
   <div class="sb-bottom">
-    <div style="font-size:0.7rem;color:rgba(255,255,255,0.4);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em;">Live Backend</div>
-    <div class="sb-status" id="connectionStatus">Connecting...</div>
+    <div style="font-size:0.7rem;color:rgba(255,255,255,0.4);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em;" data-lang="live-backend">Live Backend</div>
+    <div class="sb-status" id="connectionStatus" data-lang="connecting">Connecting...</div>
   </div>
 </div>
 
 <div class="main">
   <div class="topbar">
-    <h1 id="pageTitle">Weekly Overview</h1>
+    <h1 id="pageTitle" data-lang="tab-overview">Weekly Overview</h1>
     <div class="topbar-actions">
-      <button class="refresh-btn" onclick="loadAll()">⟳ Refresh</button>
-      <button class="btn btn-wa" onclick="broadcastWhatsApp()">📢 Broadcast to Buyers</button>
+      <button class="refresh-btn" onclick="loadAll()" data-lang="btn-refresh">⟳ Refresh</button>
+      <button class="btn btn-wa" onclick="broadcastWhatsApp()" data-lang="btn-broadcast">📢 Broadcast to Buyers</button>
     </div>
   </div>
 
@@ -122,42 +167,75 @@
     <!-- OVERVIEW -->
     <div class="tab-content active" id="tab-overview">
       <div class="stats-grid">
-        <div class="stat-card"><div class="sc-label">Farmers registered</div><div class="sc-num green" id="statFarmers">—</div><div class="sc-sub">Submissions this week</div></div>
-        <div class="stat-card"><div class="sc-label">Buyer orders</div><div class="sc-num turmeric" id="statBuyers">—</div><div class="sc-sub">Boxes booked</div></div>
-        <div class="stat-card"><div class="sc-label">Total produce</div><div class="sc-num" id="statKg">—</div><div class="sc-sub">Listed this week</div></div>
-        <div class="stat-card"><div class="sc-label">Farmer earnings</div><div class="sc-num green" id="statEarnings">—</div><div class="sc-sub">This Thursday payout</div></div>
+        <div class="stat-card">
+          <div class="sc-label" data-lang="stat-farmers-label">Farmers registered</div>
+          <div class="sc-num green" id="statFarmers">—</div>
+          <div class="sc-sub" data-lang="stat-farmers-sub">Submissions this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label" data-lang="stat-buyers-label">Buyer orders</div>
+          <div class="sc-num turmeric" id="statBuyers">—</div>
+          <div class="sc-sub" data-lang="stat-buyers-sub">Boxes booked</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label" data-lang="stat-produce-label">Total produce</div>
+          <div class="sc-num" id="statKg">—</div>
+          <div class="sc-sub" data-lang="stat-produce-sub">Listed this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label" data-lang="stat-earnings-label">Farmer earnings</div>
+          <div class="sc-num green" id="statEarnings">—</div>
+          <div class="sc-sub" data-lang="stat-earnings-sub">This Thursday payout</div>
+        </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" id="overviewTables">
-        <div class="loading">Loading data from database...</div>
+        <div class="loading" data-lang="loading">Loading data from database...</div>
       </div>
     </div>
 
     <!-- FARMERS -->
     <div class="tab-content" id="tab-farmers">
       <div class="table-card">
-        <div class="table-header"><h3>Farmer Submissions</h3><span id="farmerCount" style="color:var(--muted);font-size:0.85rem;">Loading...</span></div>
-        <div id="farmersTableBody"><div class="loading">Loading from database...</div></div>
+        <div class="table-header">
+          <h3 data-lang="tab-farmers">Farmer Submissions</h3>
+          <span id="farmerCount" style="color:var(--muted);font-size:0.85rem;" data-lang="loading">Loading...</span>
+        </div>
+        <div id="farmersTableBody"><div class="loading" data-lang="loading">Loading from database...</div></div>
       </div>
     </div>
 
     <!-- BUYERS -->
     <div class="tab-content" id="tab-buyers">
       <div class="table-card">
-        <div class="table-header"><h3>Buyer Orders</h3><span id="buyerCount" style="color:var(--muted);font-size:0.85rem;">Loading...</span></div>
-        <div id="buyersTableBody"><div class="loading">Loading from database...</div></div>
+        <div class="table-header">
+          <h3 data-lang="tab-buyers">Buyer Orders</h3>
+          <span id="buyerCount" style="color:var(--muted);font-size:0.85rem;" data-lang="loading">Loading...</span>
+        </div>
+        <div id="buyersTableBody"><div class="loading" data-lang="loading">Loading from database...</div></div>
       </div>
     </div>
 
     <!-- EARNINGS -->
     <div class="tab-content" id="tab-earnings">
       <div class="earnings-hero">
-        <div class="eh-item"><h3>Total farmer payout</h3><div class="big" id="totalPayout">—</div></div>
-        <div class="eh-item"><h3>Total buyer revenue</h3><div class="big" id="totalRevenue">—</div></div>
-        <div class="eh-item"><h3>Coordinator commission</h3><div class="big" id="totalCommission">—</div></div>
+        <div class="eh-item">
+          <h3 data-lang="earnings-payout-label">Total farmer payout</h3>
+          <div class="big" id="totalPayout">—</div>
+        </div>
+        <div class="eh-item">
+          <h3 data-lang="earnings-revenue-label">Total buyer revenue</h3>
+          <div class="big" id="totalRevenue">—</div>
+        </div>
+        <div class="eh-item">
+          <h3 data-lang="earnings-commission-label">Coordinator commission</h3>
+          <div class="big" id="totalCommission">—</div>
+        </div>
       </div>
       <div class="table-card">
-        <div class="table-header"><h3>Per-Farmer Earnings Ledger</h3></div>
-        <div id="earningsTable"><div class="loading">Loading...</div></div>
+        <div class="table-header">
+          <h3 data-lang="tab-earnings">Per-Farmer Earnings Ledger</h3>
+        </div>
+        <div id="earningsTable"><div class="loading" data-lang="loading">Loading...</div></div>
       </div>
     </div>
 
@@ -165,42 +243,157 @@
 </div>
 
 <script>
-  const API = 'http://localhost:4000';
+  const API = 'https://monitor-stir-pleat.ngrok-free.dev';
+
+  // ══════════════════════════════════════════
+  // LANGUAGE SYSTEM
+  // ══════════════════════════════════════════
+  const translations = {
+    en: {
+      "tab-overview":            "Weekly Overview",
+      "tab-farmers":             "Farmer Submissions",
+      "tab-buyers":              "Buyer Orders",
+      "tab-earnings":            "Earnings Ledger",
+      "stat-farmers-label":      "Farmers registered",
+      "stat-farmers-sub":        "Submissions this week",
+      "stat-buyers-label":       "Buyer orders",
+      "stat-buyers-sub":         "Boxes booked",
+      "stat-produce-label":      "Total produce",
+      "stat-produce-sub":        "Listed this week",
+      "stat-earnings-label":     "Farmer earnings",
+      "stat-earnings-sub":       "This Thursday payout",
+      "earnings-payout-label":   "Total farmer payout",
+      "earnings-revenue-label":  "Total buyer revenue",
+      "earnings-commission-label":"Coordinator commission",
+      "live-backend":            "Live Backend",
+      "connecting":              "Connecting...",
+      "connected":               "Connected ✓",
+      "offline":                 "Offline — start backend",
+      "btn-refresh":             "⟳ Refresh",
+      "btn-broadcast":           "📢 Broadcast to Buyers",
+      "btn-add-farmer":          "+ Add Farmer",
+      "loading":                 "Loading from database...",
+      "status-new":              "New ✨",
+      "status-confirmed":        "Confirmed",
+      "status-paid":             "✓ Paid",
+      "status-pending":          "Pending",
+      "col-confirm":             "Confirm",
+      "col-mark-paid":           "Mark Paid",
+      "no-farmers":              "No farmer submissions yet. Share the farmer portal link to get started.",
+      "no-buyers":               "No buyer orders yet. Share the buyer portal link.",
+      "no-earnings":             "No farmer data yet.",
+      "recent-farmers":          "Recent Farmers",
+      "recent-buyers":           "Recent Buyer Orders",
+    },
+    kn: {
+      "tab-overview":            "ಈ ವಾರದ ಅವಲೋಕನ",
+      "tab-farmers":             "ರೈತರ ಸಲ್ಲಿಕೆಗಳು",
+      "tab-buyers":              "ಖರೀದಿದಾರರ ಆರ್ಡರ್‌ಗಳು",
+      "tab-earnings":            "ಗಳಿಕೆ ಲೆಕ್ಕ",
+      "stat-farmers-label":      "ನೋಂದಾಯಿತ ರೈತರು",
+      "stat-farmers-sub":        "ಈ ವಾರ ಸಲ್ಲಿಸಿದ",
+      "stat-buyers-label":       "ಖರೀದಿದಾರರ ಆರ್ಡರ್",
+      "stat-buyers-sub":         "ಬಾಕ್ಸ್ ಬುಕ್ ಆಗಿದೆ",
+      "stat-produce-label":      "ಒಟ್ಟು ತರಕಾರಿ",
+      "stat-produce-sub":        "ಈ ವಾರ ಪಟ್ಟಿ ಮಾಡಿದ",
+      "stat-earnings-label":     "ರೈತರ ಗಳಿಕೆ",
+      "stat-earnings-sub":       "ಈ ಗುರುವಾರ ಪಾವತಿ",
+      "earnings-payout-label":   "ರೈತರಿಗೆ ಒಟ್ಟು ಪಾವತಿ",
+      "earnings-revenue-label":  "ಖರೀದಿದಾರರ ಆದಾಯ",
+      "earnings-commission-label":"ಸಂಯೋಜಕ ಕಮಿಷನ್",
+      "live-backend":            "ಲೈವ್ ಸರ್ವರ್",
+      "connecting":              "ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...",
+      "connected":               "ಸಂಪರ್ಕಗೊಂಡಿದೆ ✓",
+      "offline":                 "ಆಫ್‌ಲೈನ್ — ಬ್ಯಾಕೆಂಡ್ ಪ್ರಾರಂಭಿಸಿ",
+      "btn-refresh":             "⟳ ರಿಫ್ರೆಶ್",
+      "btn-broadcast":           "📢 ಖರೀದಿದಾರರಿಗೆ ಸಂದೇಶ",
+      "btn-add-farmer":          "+ ರೈತರನ್ನು ಸೇರಿಸಿ",
+      "loading":                 "ಡೇಟಾಬೇಸ್‌ನಿಂದ ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+      "status-new":              "ಹೊಸದು ✨",
+      "status-confirmed":        "ದೃಢಪಡಿಸಲಾಗಿದೆ",
+      "status-paid":             "✓ ಪಾವತಿಯಾಗಿದೆ",
+      "status-pending":          "ಬಾಕಿ ಇದೆ",
+      "col-confirm":             "ದೃಢಪಡಿಸಿ",
+      "col-mark-paid":           "ಪಾವತಿ ಮಾಡಿ",
+      "no-farmers":              "ಇನ್ನೂ ರೈತರ ಸಲ್ಲಿಕೆಗಳಿಲ್ಲ. ರೈತ ಪೋರ್ಟಲ್ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ.",
+      "no-buyers":               "ಇನ್ನೂ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. ಖರೀದಿದಾರ ಪೋರ್ಟಲ್ ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ.",
+      "no-earnings":             "ಇನ್ನೂ ರೈತ ಡೇಟಾ ಇಲ್ಲ.",
+      "recent-farmers":          "ಇತ್ತೀಚಿನ ರೈತರು",
+      "recent-buyers":           "ಇತ್ತೀಚಿನ ಆರ್ಡರ್‌ಗಳು",
+    }
+  };
+
+  let currentLang = 'en';
+
+  function t(key) {
+    return translations[currentLang][key] || translations['en'][key] || key;
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+
+    // Toggle button styles
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-kn').classList.toggle('active', lang === 'kn');
+
+    // Swap all data-lang elements
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      const key = el.getAttribute('data-lang');
+      const val = translations[lang][key];
+      if (val) el.textContent = val;
+    });
+
+    // Re-render tables so status badges and buttons also switch language
+    renderAll();
+
+    // Update page title in topbar to match current tab
+    const activeTab = document.querySelector('.sb-item.active [data-lang]');
+    if (activeTab) {
+      const key = activeTab.getAttribute('data-lang');
+      document.getElementById('pageTitle').textContent = t(key);
+    }
+  }
+  // ══════════════════════════════════════════
+
   let allFarmers = [], allBuyers = [];
 
   async function loadAll() {
     try {
       const [fRes, oRes] = await Promise.all([
-        fetch(`${API}/api/farmers`),
-        fetch(`${API}/api/orders`)
+        fetch(`${API}/api/farmers`, {
+  headers: { 'ngrok-skip-browser-warning': 'true' }
+}),
+        fetch(`${API}/api/orders`, {
+  headers: { 'ngrok-skip-browser-warning': 'true' }
+})
       ]);
       if (!fRes.ok || !oRes.ok) throw new Error('Server error');
       allFarmers = await fRes.json();
-      allBuyers = await oRes.json();
-      document.getElementById('connectionStatus').textContent = 'Connected ✓';
+      allBuyers  = await oRes.json();
+      document.getElementById('connectionStatus').textContent = t('connected');
+      document.getElementById('connectionStatus').style.color = '';
       renderAll();
     } catch (e) {
-      document.getElementById('connectionStatus').textContent = 'Offline — start backend';
+      document.getElementById('connectionStatus').textContent = t('offline');
       document.getElementById('connectionStatus').style.color = '#ff6b6b';
     }
   }
 
   function renderAll() {
-    const totalKg = allFarmers.reduce((s, f) => s + (f.quantity || 0), 0);
-    const totalEarnings = allFarmers.reduce((s, f) => s + (f.earnings || 0), 0);
-    const totalRevenue = allBuyers.reduce((s, b) => s + (b.total || 0), 0);
-    const commission = Math.round(totalRevenue * 0.05);
+    const totalKg       = allFarmers.reduce((s, f) => s + (f.quantity  || 0), 0);
+    const totalEarnings = allFarmers.reduce((s, f) => s + (f.earnings  || 0), 0);
+    const totalRevenue  = allBuyers .reduce((s, b) => s + (b.total     || 0), 0);
+    const commission    = Math.round(totalRevenue * 0.05);
 
-    // Badges & stats
-    document.getElementById('farmerBadge').textContent = allFarmers.length;
-    document.getElementById('buyerBadge').textContent = allBuyers.length;
-    document.getElementById('farmerCount').textContent = allFarmers.length + ' submissions';
-    document.getElementById('buyerCount').textContent = allBuyers.length + ' orders';
-    document.getElementById('statFarmers').textContent = allFarmers.length;
-    document.getElementById('statBuyers').textContent = allBuyers.length;
-    document.getElementById('statKg').textContent = totalKg + ' kg';
+    document.getElementById('farmerBadge').textContent  = allFarmers.length;
+    document.getElementById('buyerBadge').textContent   = allBuyers.length;
+    document.getElementById('farmerCount').textContent  = allFarmers.length + ' ' + t('tab-farmers').toLowerCase();
+    document.getElementById('buyerCount').textContent   = allBuyers.length  + ' ' + t('tab-buyers').toLowerCase();
+    document.getElementById('statFarmers').textContent  = allFarmers.length;
+    document.getElementById('statBuyers').textContent   = allBuyers.length;
+    document.getElementById('statKg').textContent       = totalKg + ' kg';
     document.getElementById('statEarnings').textContent = '₹' + totalEarnings.toLocaleString('en-IN');
-    document.getElementById('totalPayout').textContent = '₹' + totalEarnings.toLocaleString('en-IN');
+    document.getElementById('totalPayout').textContent  = '₹' + totalEarnings.toLocaleString('en-IN');
     document.getElementById('totalRevenue').textContent = '₹' + totalRevenue.toLocaleString('en-IN');
     document.getElementById('totalCommission').textContent = '₹' + commission.toLocaleString('en-IN');
 
@@ -213,12 +406,18 @@
   function renderFarmersTable() {
     const el = document.getElementById('farmersTableBody');
     if (allFarmers.length === 0) {
-      el.innerHTML = '<div class="empty-state"><div class="empty-icon">🌾</div><p>No farmer submissions yet. Share the farmer portal link to get started.</p></div>';
+      el.innerHTML = `<div class="empty-state"><div class="empty-icon">🌾</div><p>${t('no-farmers')}</p></div>`;
       return;
     }
     el.innerHTML = `<table><thead><tr>
-      <th>ID</th><th>Farmer</th><th>Location</th><th>Produce</th>
-      <th>Qty</th><th>Earnings</th><th>Status</th><th>Actions</th>
+      <th>ID</th>
+      <th>${t('tab-farmers').split(' ')[0]}</th>
+      <th>${currentLang === 'kn' ? 'ಸ್ಥಳ' : 'Location'}</th>
+      <th>${currentLang === 'kn' ? 'ತರಕಾರಿ' : 'Produce'}</th>
+      <th>${currentLang === 'kn' ? 'ಪ್ರಮಾಣ' : 'Qty'}</th>
+      <th>${currentLang === 'kn' ? 'ಗಳಿಕೆ' : 'Earnings'}</th>
+      <th>${currentLang === 'kn' ? 'ಸ್ಥಿತಿ' : 'Status'}</th>
+      <th>${currentLang === 'kn' ? 'ಕ್ರಿಯೆಗಳು' : 'Actions'}</th>
     </tr></thead><tbody>
       ${allFarmers.map(f => `<tr>
         <td style="font-family:'Fraunces',serif;font-weight:700;color:var(--leaf);font-size:0.82rem">${f.reg_id}</td>
@@ -227,10 +426,12 @@
         <td style="font-size:0.82rem">${f.produce}</td>
         <td><strong>${f.quantity} kg</strong></td>
         <td style="font-family:'Fraunces',serif;color:var(--leaf);font-weight:700;font-size:1.1rem">₹${f.earnings.toLocaleString('en-IN')}</td>
-        <td><span class="badge ${f.status === 'paid' ? 'badge-paid' : f.status === 'confirmed' ? 'badge-confirmed' : 'badge-new'}">${f.status === 'paid' ? '✓ Paid' : f.status === 'confirmed' ? 'Confirmed' : 'New ✨'}</span></td>
+        <td><span class="badge ${f.status === 'paid' ? 'badge-paid' : f.status === 'confirmed' ? 'badge-confirmed' : 'badge-new'}">
+          ${f.status === 'paid' ? t('status-paid') : f.status === 'confirmed' ? t('status-confirmed') : t('status-new')}
+        </span></td>
         <td>
-          ${f.status === 'new' ? `<button class="action-btn" onclick="updateFarmer('${f.id}','confirmed')">Confirm</button>` : ''}
-          ${f.status === 'confirmed' ? `<button class="action-btn" onclick="updateFarmer('${f.id}','paid')">Mark Paid</button>` : ''}
+          ${f.status === 'new'       ? `<button class="action-btn" onclick="updateFarmer('${f.id}','confirmed')">${t('col-confirm')}</button>` : ''}
+          ${f.status === 'confirmed' ? `<button class="action-btn" onclick="updateFarmer('${f.id}','paid')">${t('col-mark-paid')}</button>` : ''}
           <button class="action-btn wa" onclick="waFarmer('${f.phone}','${f.name}','${f.reg_id}','${f.village}','${f.earnings}')">WhatsApp</button>
         </td>
       </tr>`).join('')}
@@ -240,11 +441,19 @@
   function renderBuyersTable() {
     const el = document.getElementById('buyersTableBody');
     if (allBuyers.length === 0) {
-      el.innerHTML = '<div class="empty-state"><div class="empty-icon">📦</div><p>No buyer orders yet. Share the buyer portal link.</p></div>';
+      el.innerHTML = `<div class="empty-state"><div class="empty-icon">📦</div><p>${t('no-buyers')}</p></div>`;
       return;
     }
     el.innerHTML = `<table><thead><tr>
-      <th>ID</th><th>Contact</th><th>Type</th><th>Box</th><th>Qty</th><th>Total</th><th>Saving</th><th>Address</th><th>Actions</th>
+      <th>ID</th>
+      <th>${currentLang === 'kn' ? 'ಸಂಪರ್ಕ' : 'Contact'}</th>
+      <th>${currentLang === 'kn' ? 'ವಿಧ' : 'Type'}</th>
+      <th>${currentLang === 'kn' ? 'ಬಾಕ್ಸ್' : 'Box'}</th>
+      <th>${currentLang === 'kn' ? 'ಪ್ರಮಾಣ' : 'Qty'}</th>
+      <th>${currentLang === 'kn' ? 'ಒಟ್ಟು' : 'Total'}</th>
+      <th>${currentLang === 'kn' ? 'ಉಳಿತಾಯ' : 'Saving'}</th>
+      <th>${currentLang === 'kn' ? 'ವಿಳಾಸ' : 'Address'}</th>
+      <th>${currentLang === 'kn' ? 'ಕ್ರಿಯೆ' : 'Action'}</th>
     </tr></thead><tbody>
       ${allBuyers.map(b => `<tr>
         <td style="font-family:'Fraunces',serif;font-weight:700;color:var(--turmeric);font-size:0.82rem">${b.order_id}</td>
@@ -263,10 +472,15 @@
   function renderOverview() {
     document.getElementById('overviewTables').innerHTML = `
       <div class="table-card">
-        <div class="table-header"><h3>Recent Farmers</h3></div>
+        <div class="table-header"><h3>${t('recent-farmers')}</h3></div>
         ${allFarmers.length === 0
-          ? '<div class="empty-state"><div class="empty-icon">🌾</div><p>No submissions yet.</p></div>'
-          : `<table><thead><tr><th>Farmer</th><th>Produce</th><th>Qty</th><th>Earnings</th></tr></thead><tbody>
+          ? `<div class="empty-state"><div class="empty-icon">🌾</div><p>${t('no-farmers')}</p></div>`
+          : `<table><thead><tr>
+              <th>${currentLang === 'kn' ? 'ರೈತ' : 'Farmer'}</th>
+              <th>${currentLang === 'kn' ? 'ತರಕಾರಿ' : 'Produce'}</th>
+              <th>${currentLang === 'kn' ? 'ಪ್ರಮಾಣ' : 'Qty'}</th>
+              <th>${currentLang === 'kn' ? 'ಗಳಿಕೆ' : 'Earnings'}</th>
+            </tr></thead><tbody>
             ${allFarmers.slice(0,5).map(f => `<tr>
               <td><strong>${f.name}</strong><br><span style="font-size:0.75rem;color:var(--muted)">${f.village}</span></td>
               <td style="font-size:0.82rem">${f.produce}</td>
@@ -276,10 +490,15 @@
           </tbody></table>`}
       </div>
       <div class="table-card">
-        <div class="table-header"><h3>Recent Buyer Orders</h3></div>
+        <div class="table-header"><h3>${t('recent-buyers')}</h3></div>
         ${allBuyers.length === 0
-          ? '<div class="empty-state"><div class="empty-icon">📦</div><p>No orders yet.</p></div>'
-          : `<table><thead><tr><th>Buyer</th><th>Box</th><th>Qty</th><th>Total</th></tr></thead><tbody>
+          ? `<div class="empty-state"><div class="empty-icon">📦</div><p>${t('no-buyers')}</p></div>`
+          : `<table><thead><tr>
+              <th>${currentLang === 'kn' ? 'ಖರೀದಿದಾರ' : 'Buyer'}</th>
+              <th>${currentLang === 'kn' ? 'ಬಾಕ್ಸ್' : 'Box'}</th>
+              <th>${currentLang === 'kn' ? 'ಪ್ರಮಾಣ' : 'Qty'}</th>
+              <th>${currentLang === 'kn' ? 'ಒಟ್ಟು' : 'Total'}</th>
+            </tr></thead><tbody>
             ${allBuyers.slice(0,5).map(b => `<tr>
               <td><strong>${b.name}</strong><br><span style="font-size:0.75rem;color:var(--muted)">${b.buyer_type}</span></td>
               <td style="font-size:0.82rem">${b.box_name}</td>
@@ -293,11 +512,17 @@
   function renderEarnings() {
     const el = document.getElementById('earningsTable');
     if (allFarmers.length === 0) {
-      el.innerHTML = '<div class="empty-state"><div class="empty-icon">💵</div><p>No farmer data yet.</p></div>';
+      el.innerHTML = `<div class="empty-state"><div class="empty-icon">💵</div><p>${t('no-earnings')}</p></div>`;
       return;
     }
     el.innerHTML = `<table><thead><tr>
-      <th>Farmer</th><th>Location</th><th>Produce</th><th>Qty</th><th>Earnings</th><th>Payment</th><th>Status</th>
+      <th>${currentLang === 'kn' ? 'ರೈತ' : 'Farmer'}</th>
+      <th>${currentLang === 'kn' ? 'ಸ್ಥಳ' : 'Location'}</th>
+      <th>${currentLang === 'kn' ? 'ತರಕಾರಿ' : 'Produce'}</th>
+      <th>${currentLang === 'kn' ? 'ಪ್ರಮಾಣ' : 'Qty'}</th>
+      <th>${currentLang === 'kn' ? 'ಗಳಿಕೆ' : 'Earnings'}</th>
+      <th>${currentLang === 'kn' ? 'ಪಾವತಿ ವಿಧ' : 'Payment'}</th>
+      <th>${currentLang === 'kn' ? 'ಸ್ಥಿತಿ' : 'Status'}</th>
     </tr></thead><tbody>
       ${allFarmers.map(f => `<tr>
         <td><strong>${f.name}</strong></td>
@@ -306,7 +531,9 @@
         <td>${f.quantity} kg</td>
         <td style="font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--leaf)">₹${f.earnings.toLocaleString('en-IN')}</td>
         <td style="font-size:0.82rem">${f.payment_method}</td>
-        <td><span class="badge ${f.status === 'paid' ? 'badge-paid' : 'badge-pending'}">${f.status === 'paid' ? '✓ Paid' : 'Pending'}</span></td>
+        <td><span class="badge ${f.status === 'paid' ? 'badge-paid' : 'badge-pending'}">
+          ${f.status === 'paid' ? t('status-paid') : t('status-pending')}
+        </span></td>
       </tr>`).join('')}
     </tbody></table>`;
   }
@@ -343,11 +570,10 @@
     document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
     document.getElementById('tab-' + name).classList.add('active');
     el.classList.add('active');
-    const titles = { overview:'Weekly Overview', farmers:'Farmer Submissions', buyers:'Buyer Orders', earnings:'Earnings Ledger' };
-    document.getElementById('pageTitle').textContent = titles[name];
+    const titleKeys = { overview:'tab-overview', farmers:'tab-farmers', buyers:'tab-buyers', earnings:'tab-earnings' };
+    document.getElementById('pageTitle').textContent = t(titleKeys[name]);
   }
 
-  // Load on start, refresh every 30 seconds
   loadAll();
   setInterval(loadAll, 30000);
 </script>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WhatsApp Bot — The Ugly Box</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --soil: #1a1208; --turmeric: #E8A020; --leaf: #4a7c3f;
+      --cream: #fdf6e3; --muted: #7a6a50;
+      --wa-green: #075E54; --wa-light: #DCF8C6; --wa-bg: #ECE5DD;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--soil);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 60px;
+    }
+
+    /* ── HEADER ── */
+    .page-header { text-align: center; margin-bottom: 48px; }
+    .page-header .tag {
+      display: inline-block;
+      background: rgba(232,160,32,0.15);
+      color: var(--turmeric);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px;
+      border: 1px solid rgba(232,160,32,0.3);
+      margin-bottom: 16px;
+    }
+    .page-header h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900; color: var(--cream);
+      line-height: 1.1; margin-bottom: 14px;
+    }
+    .page-header h1 em { color: var(--turmeric); font-style: italic; }
+    .page-header p { color: rgba(253,246,227,0.5); font-size: 1rem; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+    /* ── LAYOUT ── */
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px 1fr;
+      gap: 40px;
+      align-items: start;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    /* ── LEFT PANEL ── */
+    .left-panel { padding-top: 20px; }
+    .how-it-works { margin-bottom: 40px; }
+    .hiw-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(253,246,227,0.35); margin-bottom: 20px; }
+    .step-item { display: flex; gap: 14px; margin-bottom: 24px; align-items: flex-start; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(232,160,32,0.15); border: 1px solid rgba(232,160,32,0.3);
+      color: var(--turmeric); font-size: 0.78rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-text strong { display: block; color: var(--cream); font-size: 0.9rem; margin-bottom: 3px; }
+    .step-text span { color: rgba(253,246,227,0.45); font-size: 0.82rem; line-height: 1.5; }
+
+    .tech-badge {
+      background: rgba(74,124,63,0.12); border: 1px solid rgba(74,124,63,0.3);
+      border-radius: 12px; padding: 18px 20px;
+    }
+    .tech-badge h4 { color: #6aad5e; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    .tech-list { list-style: none; }
+    .tech-list li { color: rgba(253,246,227,0.55); font-size: 0.82rem; padding: 4px 0; display: flex; gap: 8px; }
+    .tech-list li::before { content: '→'; color: #6aad5e; }
+
+    /* ── PHONE ── */
+    .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+    .phone {
+      width: 340px;
+      background: #111;
+      border-radius: 44px;
+      padding: 14px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .phone-notch {
+      width: 100px; height: 28px;
+      background: #111; border-radius: 0 0 18px 18px;
+      margin: 0 auto 4px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .notch-cam { width: 10px; height: 10px; border-radius: 50%; background: #1a1a1a; border: 1px solid #2a2a2a; }
+    .notch-speaker { width: 40px; height: 4px; border-radius: 2px; background: #1a1a1a; }
+
+    .phone-screen { border-radius: 32px; overflow: hidden; background: var(--wa-bg); }
+
+    /* WhatsApp status bar */
+    .wa-statusbar {
+      background: var(--wa-green);
+      padding: 8px 14px 6px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .wa-time { color: white; font-size: 11px; font-weight: 600; }
+    .wa-icons { color: white; font-size: 10px; display: flex; gap: 4px; align-items: center; }
+
+    /* WhatsApp header */
+    .wa-header {
+      background: var(--wa-green);
+      padding: 8px 14px 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .wa-back { color: rgba(255,255,255,0.8); font-size: 1.1rem; }
+    .wa-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--turmeric);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .wa-contact { flex: 1; }
+    .wa-contact-name { color: white; font-size: 0.9rem; font-weight: 600; }
+    .wa-contact-status { color: rgba(255,255,255,0.65); font-size: 0.7rem; }
+    .wa-header-icons { color: rgba(255,255,255,0.8); font-size: 1rem; display: flex; gap: 14px; }
+
+    /* Chat area */
+    .wa-chat {
+      height: 420px; overflow-y: auto;
+      padding: 10px 10px 6px;
+      display: flex; flex-direction: column; gap: 4px;
+      scroll-behavior: smooth;
+    }
+    .wa-chat::-webkit-scrollbar { width: 3px; }
+    .wa-chat::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
+
+    .date-sep {
+      text-align: center;
+      font-size: 0.65rem; color: #888;
+      background: rgba(255,255,255,0.6);
+      border-radius: 8px; padding: 3px 10px;
+      margin: 6px auto; width: fit-content;
+    }
+
+    /* Message bubbles */
+    .msg {
+      max-width: 82%;
+      padding: 7px 10px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      position: relative;
+      word-break: break-word;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .msg.show { opacity: 1; transform: none; }
+    .msg-time {
+      position: absolute; bottom: 3px; right: 8px;
+      font-size: 0.58rem; color: rgba(0,0,0,0.4);
+    }
+    .msg-farmer {
+      background: white; align-self: flex-start;
+      border-top-left-radius: 2px;
+      color: #111;
+    }
+    .msg-bot {
+      background: var(--wa-light); align-self: flex-end;
+      border-top-right-radius: 2px;
+      color: #111;
+    }
+    .msg-bot .msg-time { color: rgba(0,0,0,0.4); }
+
+    /* Typing indicator */
+    .typing {
+      background: white; align-self: flex-start;
+      border-radius: 8px; border-top-left-radius: 2px;
+      padding: 10px 14px;
+      display: none; gap: 4px; align-items: center;
+    }
+    .typing.show { display: flex; }
+    .typing span {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #aaa; animation: bounce 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-5px)} }
+
+    /* Input bar */
+    .wa-input {
+      background: #F0F0F0;
+      padding: 6px 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .wa-input-box {
+      flex: 1; background: white; border-radius: 22px;
+      padding: 8px 14px; font-size: 0.78rem; color: #555;
+      border: none; outline: none;
+    }
+    .wa-send {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--wa-green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: white; cursor: pointer; border: none;
+    }
+
+    /* Controls */
+    .controls { display: flex; gap: 10px; width: 100%; justify-content: center; }
+    .ctrl-btn {
+      padding: 10px 20px; border-radius: 100px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; border: none;
+    }
+    .ctrl-play { background: var(--turmeric); color: var(--soil); }
+    .ctrl-play:hover { background: #f5b030; }
+    .ctrl-reset { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.12); }
+    .ctrl-reset:hover { background: rgba(255,255,255,0.14); }
+
+    /* ── RIGHT PANEL ── */
+    .right-panel { padding-top: 20px; }
+    .impact-cards { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+    .impact-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .ic-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(253,246,227,0.35); margin-bottom: 8px; }
+    .ic-value { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 900; color: var(--turmeric); line-height: 1; }
+    .ic-sub { font-size: 0.78rem; color: rgba(253,246,227,0.4); margin-top: 4px; }
+
+    .kannada-box {
+      background: rgba(74,124,63,0.1); border: 1px solid rgba(74,124,63,0.25);
+      border-radius: 14px; padding: 20px;
+    }
+    .kannada-box h4 { color: #6aad5e; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+    .kn-msg {
+      background: var(--wa-light);
+      border-radius: 10px; border-top-right-radius: 2px;
+      padding: 10px 12px; font-size: 0.82rem;
+      color: #111; line-height: 1.6; margin-bottom: 8px;
+    }
+    .kn-note { font-size: 0.75rem; color: rgba(253,246,227,0.35); }
+
+    /* nav */
+    .top-nav {
+      width: 100%; max-width: 1100px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    .nav-logo { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 900; color: var(--cream); text-decoration: none; }
+    .nav-logo span { color: var(--turmeric); }
+    .nav-back { color: rgba(253,246,227,0.5); font-size: 0.85rem; text-decoration: none; }
+    .nav-back:hover { color: var(--cream); }
+
+    @media (max-width: 900px) {
+      .demo-layout { grid-template-columns: 1fr; }
+      .left-panel, .right-panel { display: none; }
+      .phone { width: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a href="index.html" class="nav-logo">Ugly<span>Box</span></a>
+  <a href="index.html" class="nav-back">← Back to Home</a>
+</nav>
+
+<div class="page-header">
+  <div class="tag">WhatsApp Farmer Bot</div>
+  <h1>Farmers talk.<br><em>Bot listens.</em> Data saves.</h1>
+  <p>Illiterate farmers never touch the website. They just send a WhatsApp message — the bot does the rest.</p>
+</div>
+
+<div class="demo-layout">
+
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div class="how-it-works">
+      <div class="hiw-title">How it works</div>
+
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Farmer sends WhatsApp</strong>
+          <span>Any message — text, voice note, or just "hello". No app to install.</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Bot replies in Kannada</strong>
+          <span>Guides farmer through produce type and quantity with simple numbered menus.</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Data saves automatically</strong>
+          <span>Farmer name, produce, quantity → straight into Supabase database.</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <strong>Coordinator sees it live</strong>
+          <span>Dashboard updates instantly. No manual data entry needed.</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-text">
+          <strong>Farmer gets confirmation</strong>
+          <span>Bot sends pickup time and earnings estimate back to farmer automatically.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-badge">
+      <h4>Tech stack</h4>
+      <ul class="tech-list">
+        <li>Twilio WhatsApp Business API</li>
+        <li>Node.js webhook (your backend)</li>
+        <li>Supabase database (already built)</li>
+        <li>Kannada language support</li>
+        <li>Voice note → text transcription (Phase 2)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHONE -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-notch">
+        <div class="notch-cam"></div>
+        <div class="notch-speaker"></div>
+        <div class="notch-cam"></div>
+      </div>
+      <div class="phone-screen">
+
+        <!-- Status bar -->
+        <div class="wa-statusbar">
+          <span class="wa-time">9:24</span>
+          <div class="wa-icons">
+            <span>●●●</span>
+            <span>WiFi</span>
+            <span>🔋</span>
+          </div>
+        </div>
+
+        <!-- Header -->
+        <div class="wa-header">
+          <span class="wa-back">‹</span>
+          <div class="wa-avatar">🌾</div>
+          <div class="wa-contact">
+            <div class="wa-contact-name">UglyBox Coordinator</div>
+            <div class="wa-contact-status" id="botStatus">online</div>
+          </div>
+          <div class="wa-header-icons">
+            <span>📞</span>
+            <span>⋮</span>
+          </div>
+        </div>
+
+        <!-- Chat -->
+        <div class="wa-chat" id="waChat">
+          <div class="date-sep">Today</div>
+        </div>
+
+        <!-- Typing -->
+        <div style="padding: 0 10px 4px;">
+          <div class="typing" id="typingIndicator">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Input bar -->
+        <div class="wa-input">
+          <div class="wa-input-box" id="inputBox">Type a message</div>
+          <button class="wa-send">➤</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn ctrl-play" id="playBtn" onclick="startDemo()">▶ Play Demo</button>
+      <button class="ctrl-btn ctrl-reset" onclick="resetDemo()">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <div class="impact-cards">
+      <div class="impact-card">
+        <div class="ic-label">Zero literacy required</div>
+        <div class="ic-value">190M</div>
+        <div class="ic-sub">undernourished Indians this system can help reach</div>
+      </div>
+      <div class="impact-card">
+        <div class="ic-label">Languages supported</div>
+        <div class="ic-value">3</div>
+        <div class="ic-sub">Kannada · Telugu · Hindi (Phase 2)</div>
+      </div>
+      <div class="impact-card">
+        <div class="ic-label">Coordinator time saved</div>
+        <div class="ic-value">2 hrs</div>
+        <div class="ic-sub">per week vs manual phone data entry</div>
+      </div>
+    </div>
+
+    <div class="kannada-box">
+      <h4>Same bot in Kannada</h4>
+      <div class="kn-msg">
+        🌾 ನಮಸ್ಕಾರ! ಅಗ್ಲಿ ಬಾಕ್ಸ್‌ಗೆ ಸ್ವಾಗತ.<br><br>
+        1 - ತರಕಾರಿ ಪಟ್ಟಿ ಮಾಡು<br>
+        2 - ನನ್ನ ಗಳಿಕೆ ನೋಡು<br><br>
+        ನಿಮ್ಮ ಆಯ್ಕೆ ಟೈಪ್ ಮಾಡಿ (1 ಅಥವಾ 2)
+      </div>
+      <div class="kn-note">Farmer replies "1" — bot understands. No Kannada typing needed.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── Conversation script ──
+  // type: 'farmer' = left bubble, 'bot' = right bubble, 'typing' = show dots first
+  const CONVERSATION = [
+    { type:'farmer', text:'Hello', time:'9:24', delay:800 },
+    { type:'typing', delay:1200 },
+    { type:'bot', text:'🌾 Namaskara! Welcome to The Ugly Box.\n\nReply with:\n1 - List my produce\n2 - Check my earnings\n\nType 1 or 2', time:'9:24', delay:0 },
+    { type:'farmer', text:'1', time:'9:25', delay:1800 },
+    { type:'typing', delay:1000 },
+    { type:'bot', text:'What vegetables do you have?\n\n1 🍅 Tomato\n2 🥕 Carrot\n3 🫑 Capsicum\n4 🍆 Brinjal\n5 🧅 Onion\n6 Other\n\nType the number', time:'9:25', delay:0 },
+    { type:'farmer', text:'1', time:'9:25', delay:2000 },
+    { type:'typing', delay:900 },
+    { type:'bot', text:'Tomatoes 🍅\n\nHow many kg do you have?', time:'9:26', delay:0 },
+    { type:'farmer', text:'50', time:'9:26', delay:1800 },
+    { type:'typing', delay:1400 },
+    { type:'bot', text:'✅ Got it!\n\n50 kg Tomatoes\nYour earnings: ₹380\nPickup: Thursday 7–9am\n\nOur truck comes to your farm.\n\nConfirm? Reply YES', time:'9:26', delay:0 },
+    { type:'farmer', text:'YES', time:'9:27', delay:2000 },
+    { type:'typing', delay:1100 },
+    { type:'bot', text:'✅ Registered!\n\nID: UB-F-2847\nRamesh, Doddaballapur\n50kg Tomato → ₹380\n\nThursday morning our truck will come. Stay ready! 🚛\n\n— The Ugly Box', time:'9:27', delay:0 },
+  ];
+
+  let step = 0;
+  let running = false;
+  let timeouts = [];
+
+  function clearAllTimeouts() {
+    timeouts.forEach(t => clearTimeout(t));
+    timeouts = [];
+  }
+
+  function addMsg(type, text, time) {
+    const chat = document.getElementById('waChat');
+    const div = document.createElement('div');
+    div.className = 'msg msg-' + type;
+    div.innerHTML = text.replace(/\n/g, '<br>') +
+      `<span class="msg-time">${time}</span>`;
+    chat.appendChild(div);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => { div.classList.add('show'); });
+    });
+    chat.scrollTop = chat.scrollHeight;
+
+    // Update input box to show what farmer "typed"
+    if (type === 'farmer') {
+      document.getElementById('inputBox').textContent = text;
+      setTimeout(() => {
+        document.getElementById('inputBox').textContent = 'Type a message';
+      }, 600);
+    }
+  }
+
+  function showTyping() {
+    const t = document.getElementById('typingIndicator');
+    t.classList.add('show');
+    document.getElementById('botStatus').textContent = 'typing...';
+    document.getElementById('waChat').scrollTop = 9999;
+  }
+  function hideTyping() {
+    document.getElementById('typingIndicator').classList.remove('show');
+    document.getElementById('botStatus').textContent = 'online';
+  }
+
+  function runStep(i) {
+    if (i >= CONVERSATION.length) {
+      running = false;
+      document.getElementById('playBtn').textContent = '✓ Done';
+      document.getElementById('playBtn').disabled = true;
+      return;
+    }
+    const item = CONVERSATION[i];
+
+    if (item.type === 'typing') {
+      showTyping();
+      const t = setTimeout(() => runStep(i + 1), item.delay);
+      timeouts.push(t);
+    } else {
+      hideTyping();
+      addMsg(item.type, item.text, item.time);
+      const t = setTimeout(() => runStep(i + 1), item.delay);
+      timeouts.push(t);
+    }
+  }
+
+  function startDemo() {
+    if (running) return;
+    running = true;
+    document.getElementById('playBtn').textContent = '● Playing...';
+    document.getElementById('playBtn').disabled = true;
+    runStep(0);
+  }
+
+  function resetDemo() {
+    clearAllTimeouts();
+    running = false;
+    hideTyping();
+    const chat = document.getElementById('waChat');
+    chat.innerHTML = '<div class="date-sep">Today</div>';
+    document.getElementById('playBtn').textContent = '▶ Play Demo';
+    document.getElementById('playBtn').disabled = false;
+    document.getElementById('inputBox').textContent = 'Type a message';
+    document.getElementById('botStatus').textContent = 'online';
+    step = 0;
+  }
+</script>
+</body>
+</html>

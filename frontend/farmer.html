@@ -12,18 +12,15 @@
       --leaf: #4a7c3f; --leaf-light: #6aad5e;
       --cream: #fdf6e3; --cream-dark: #f5e6c8; --muted: #7a6a50;
     }
-    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--soil); min-height: 100vh; }
-    nav { padding: 18px 48px; display: flex; align-items: center; justify-content: space-between; background: var(--leaf); position: sticky; top: 0; z-index: 100; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--soil); min-height: 100vh; padding-top: 36px; }
+    nav { padding: 18px 48px; display: flex; align-items: center; justify-content: space-between; background: var(--leaf); position: sticky; top: 36px; z-index: 100; }
     .nav-logo { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 900; color: white; text-decoration: none; }
     .nav-back { color: rgba(255,255,255,0.8); font-size: 0.85rem; text-decoration: none; }
-    .nav-back:hover { color: white; }
- 
-    .page-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 60px); }
-    .left-panel { background: var(--leaf); padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; position: sticky; top: 60px; height: calc(100vh - 60px); }
+    .page-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 96px); }
+    .left-panel { background: var(--leaf); padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; position: sticky; top: 96px; height: calc(100vh - 96px); }
     .left-panel h1 { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 900; color: white; line-height: 1.05; margin-bottom: 20px; }
     .left-panel h1 em { font-style: italic; color: var(--turmeric); }
     .left-panel p { color: rgba(255,255,255,0.8); font-size: 1rem; line-height: 1.7; margin-bottom: 40px; }
- 
     .earnings-preview { background: rgba(255,255,255,0.1); border-radius: 16px; padding: 28px; }
     .ep-title { color: rgba(255,255,255,0.6); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
     .ep-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
@@ -32,57 +29,68 @@
     .ep-value.green { color: var(--turmeric); }
     .ep-value.zero { color: rgba(255,255,255,0.3); text-decoration: line-through; }
     .ep-divider { border: none; border-top: 1px solid rgba(255,255,255,0.15); margin: 12px 0; }
- 
     .right-panel { padding: 56px; overflow-y: auto; }
     .step-indicator { display: flex; gap: 8px; margin-bottom: 40px; }
     .step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cream-dark); transition: all 0.3s; }
     .step-dot.active { width: 28px; border-radius: 4px; background: var(--leaf); }
     .step-dot.done { background: var(--leaf); opacity: 0.5; }
- 
     .form-section { display: none; }
     .form-section.active { display: block; animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:none} }
     .form-section h2 { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
     .form-section .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 36px; line-height: 1.6; }
- 
     .form-group { margin-bottom: 24px; }
     label { display: block; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     input, select, textarea { width: 100%; padding: 14px 18px; border: 1.5px solid rgba(139,69,19,0.2); border-radius: 10px; background: white; font-family: 'DM Sans', sans-serif; font-size: 1rem; color: var(--soil); outline: none; transition: border-color 0.2s; }
     input:focus, select:focus, textarea:focus { border-color: var(--leaf); }
-    textarea { resize: vertical; min-height: 100px; }
- 
-    .produce-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 8px; }
+    textarea { resize: vertical; min-height: 80px; }
+    .produce-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .produce-option { border: 1.5px solid rgba(139,69,19,0.2); border-radius: 12px; padding: 16px 12px; text-align: center; cursor: pointer; transition: all 0.2s; background: white; }
     .produce-option:hover { border-color: var(--leaf); }
     .produce-option.selected { border-color: var(--leaf); background: var(--leaf); color: white; }
-    .produce-option .p-emoji { font-size: 1.8rem; display: block; margin-bottom: 6px; }
-    .produce-option .p-name { font-size: 0.78rem; font-weight: 500; }
-    .produce-option .p-rate { font-size: 0.72rem; opacity: 0.7; margin-top: 2px; }
- 
-    .qty-input-wrap { position: relative; }
-    .qty-input-wrap input { padding-right: 60px; }
-    .qty-unit { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; color: var(--muted); font-weight: 500; }
- 
+    .p-emoji { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+    .p-name { font-size: 0.78rem; font-weight: 500; }
+    .p-rate { font-size: 0.72rem; opacity: 0.7; margin-top: 2px; }
+    .qty-wrap { position: relative; }
+    .qty-wrap input { padding-right: 60px; }
+    .qty-unit { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; color: var(--muted); }
     .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 100px; font-size: 0.95rem; font-weight: 500; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
     .btn-primary { background: var(--leaf); color: white; }
     .btn-primary:hover { background: var(--leaf-light); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-back { background: none; color: var(--muted); padding-left: 0; }
-    .btn-back:hover { color: var(--soil); }
     .form-actions { display: flex; gap: 12px; align-items: center; margin-top: 32px; }
- 
-    .error-msg { background: #fee; border: 1px solid #fcc; color: #c00; padding: 12px 16px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 16px; display: none; }
-    .error-msg.show { display: block; }
- 
-    .success-screen { display: none; text-align: center; padding: 40px 0; animation: fadeIn 0.5s ease; }
-    .success-screen.show { display: block; }
-    .success-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--leaf); display: flex; align-items: center; justify-content: center; font-size: 2.4rem; margin: 0 auto 24px; }
-    .success-screen h2 { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 900; margin-bottom: 12px; }
-    .success-screen p { color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
-    .reg-id { background: var(--cream-dark); border-radius: 12px; padding: 20px; font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 900; color: var(--leaf); margin-bottom: 28px; }
-    .reg-id span { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--muted); display: block; margin-bottom: 4px; font-weight: 400; }
-    .wa-btn { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: white; padding: 14px 28px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
- 
+    .success-screen { display: none; padding: 10px 0; }
+    .success-screen.show { display: block; animation: fadeIn 0.5s ease; }
+    .confirm-card { background: var(--leaf); border-radius: 20px; padding: 32px; color: white; margin-bottom: 24px; }
+    .confirm-card h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 20px; }
+    .reg-id-box { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 12px 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+    .reg-id-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+    .reg-id-value { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 900; }
+    .confirm-row { display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .confirm-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .c-label { color: rgba(255,255,255,0.65); font-size: 0.85rem; }
+    .c-value { font-weight: 600; font-size: 0.92rem; }
+    .c-value.big { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 900; color: var(--turmeric); }
+    .msg-section h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+    .msg-box { background: white; border: 1.5px solid rgba(139,69,19,0.2); border-radius: 12px; padding: 18px; font-size: 0.92rem; line-height: 1.75; white-space: pre-line; margin-bottom: 14px; }
+    .copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 100px; border: 1.5px solid rgba(139,69,19,0.2); background: none; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; cursor: pointer; margin-bottom: 14px; transition: all 0.2s; }
+    .copy-btn.copied { background: var(--leaf); color: white; border-color: var(--leaf); }
+    .send-sms-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; border-radius: 12px; border: none; background: #1d4ed8; color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; margin-bottom: 12px; transition: background 0.2s; }
+    .send-sms-btn:hover { background: #1e40af; }
+    .send-wa-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; border-radius: 12px; background: #25D366; color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; margin-bottom: 20px; text-decoration: none; transition: background 0.2s; }
+    .send-wa-btn:hover { background: #1ea952; }
+    .footer-links { display: flex; gap: 20px; margin-top: 8px; }
+    .footer-links a { color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+    .footer-links a:hover { color: var(--soil); }
+
+    /* Language bar */
+    .lang-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; background: rgba(26,18,8,0.97); padding: 6px 20px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; border-bottom: 1px solid rgba(232,160,32,0.2); }
+    .lang-bar span { color: rgba(255,255,255,0.4); font-size: 12px; margin-right: 4px; }
+    .lang-btn { padding: 3px 14px; border-radius: 20px; border: 1.5px solid var(--turmeric); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .lang-btn.active { background: var(--turmeric); color: var(--soil); }
+    .lang-btn:not(.active) { background: transparent; color: var(--turmeric); }
+
     @media (max-width: 768px) {
       .page-layout { grid-template-columns: 1fr; }
       .left-panel { position: static; height: auto; padding: 40px 24px; }
@@ -93,250 +101,448 @@
   </style>
 </head>
 <body>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <span>Language / ಭಾಷೆ</span>
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+  <button class="lang-btn"        id="btn-kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
+</div>
+
 <nav>
   <a href="index.html" class="nav-logo">🌾 The Ugly Box</a>
   <a href="index.html" class="nav-back">← Back to Home</a>
 </nav>
- 
+
 <div class="page-layout">
+
+  <!-- LEFT PANEL -->
   <div class="left-panel">
-    <h1>List your<br><em>real</em> produce.</h1>
-    <p>Your tomatoes are perfectly ripe. The mandi rejected them for their shape. We won't. List in 2 minutes, get paid on Thursday.</p>
+    <h1>Register<br><em>farmer</em><br>produce.</h1>
+    <p data-lang="subheading">Fill this while talking to the farmer on the phone. Once registered, send them an SMS or WhatsApp confirmation.</p>
     <div class="earnings-preview">
-      <div class="ep-title">Your Earnings This Thursday</div>
-      <div class="ep-row"><span class="ep-label">From mandi rejection</span><span class="ep-value zero">₹0</span></div>
-      <div class="ep-row"><span class="ep-label">From The Ugly Box</span><span class="ep-value green" id="earningsDisplay">₹ —</span></div>
+      <div class="ep-title" data-lang="ep-title">Farmer's Thursday Earnings</div>
+      <div class="ep-row">
+        <span class="ep-label" data-lang="ep-mandi">Mandi rejection</span>
+        <span class="ep-value zero">₹0</span>
+      </div>
+      <div class="ep-row">
+        <span class="ep-label" data-lang="ep-uglybox">The Ugly Box</span>
+        <span class="ep-value green" id="earningsDisplay">₹ —</span>
+      </div>
       <hr class="ep-divider">
-      <div class="ep-row"><span class="ep-label">Your gain</span><span class="ep-value green" id="gainDisplay">Enter quantity →</span></div>
+      <div class="ep-row">
+        <span class="ep-label" data-lang="ep-gain">Farmer's gain</span>
+        <span class="ep-value green" id="gainDisplay" data-lang="ep-enter">Enter quantity →</span>
+      </div>
     </div>
   </div>
- 
+
+  <!-- RIGHT PANEL -->
   <div class="right-panel">
     <div class="step-indicator">
       <div class="step-dot active" id="dot0"></div>
       <div class="step-dot" id="dot1"></div>
       <div class="step-dot" id="dot2"></div>
     </div>
- 
-    <!-- Step 1 -->
+
+    <!-- ═══ STEP 0 — Farmer Details ═══ -->
     <div class="form-section active" id="step0">
-      <h2>Tell us about yourself</h2>
-      <p class="sub">We need your name and contact to confirm pickup on Thursday morning.</p>
-      <div class="form-group"><label>Your Full Name</label><input type="text" id="farmerName" placeholder="e.g. Ramesh Kumar"/></div>
-      <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="farmerPhone" placeholder="10-digit mobile number" maxlength="10"/></div>
-      <div class="form-group"><label>Village / Taluk</label><input type="text" id="farmerVillage" placeholder="e.g. Mulbagal, Kolar"/></div>
+      <h2 data-lang="heading-main">Farmer details</h2>
+      <p class="sub" data-lang="subheading-form">Fill this while talking to the farmer on the phone.</p>
+
       <div class="form-group">
-        <label>District</label>
+        <label data-lang="label-name">Farmer's Full Name</label>
+        <input type="text" id="farmerName" data-lang-ph="ph-name" placeholder="e.g. Ramesh Kumar"/>
+      </div>
+
+      <div class="form-group">
+        <label data-lang="label-phone">Mobile Number</label>
+        <input type="tel" id="farmerPhone" data-lang-ph="ph-phone" placeholder="10-digit mobile number"/>
+      </div>
+
+      <div class="form-group">
+        <label data-lang="label-village">Village / Taluk</label>
+        <input type="text" id="farmerVillage" data-lang-ph="ph-village" placeholder="e.g. Mulbagal, Kolar"/>
+      </div>
+
+      <div class="form-group">
+        <label data-lang="label-district">District</label>
         <select id="farmerDistrict">
-          <option value="">Select your district</option>
-          <option>Kolar</option><option>Chikkaballapur</option><option>Tumkur</option>
-          <option>Ramanagara</option><option>Other (near Bengaluru)</option>
+          <option value="">Select district</option>
+          <option>Kolar</option>
+          <option>Chikkaballapur</option>
+          <option>Tumkur</option>
+          <option>Ramanagara</option>
+          <option>Other (near Bengaluru)</option>
         </select>
       </div>
-      <div class="form-actions"><button class="btn btn-primary" onclick="nextStep(1)">Next: Your Produce →</button></div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="nextStep(1)" data-lang="btn-next-produce">Next: Produce Details →</button>
+      </div>
     </div>
- 
-    <!-- Step 2 -->
+
+    <!-- ═══ STEP 1 — Produce ═══ -->
     <div class="form-section" id="step1">
-      <h2>What are you listing?</h2>
-      <p class="sub">Select all produce rejected this week. Perfectly nutritious — just not "pretty enough" for the mandi.</p>
+      <h2 data-lang="heading-produce">What produce?</h2>
+      <p class="sub" data-lang="sub-produce">Select vegetables and enter total quantity.</p>
+
       <div class="form-group">
-        <label>Select Produce (can select multiple)</label>
+        <label data-lang="label-select-produce">Select Produce (tap to select)</label>
         <div class="produce-grid">
-          <div class="produce-option" onclick="toggleProduce(this,'Tomatoes',6)"><span class="p-emoji">🍅</span><div class="p-name">Tomatoes</div><div class="p-rate">₹6/kg</div></div>
-          <div class="produce-option" onclick="toggleProduce(this,'Carrots',8)"><span class="p-emoji">🥕</span><div class="p-name">Carrots</div><div class="p-rate">₹8/kg</div></div>
-          <div class="produce-option" onclick="toggleProduce(this,'Capsicum',12)"><span class="p-emoji">🫑</span><div class="p-name">Capsicum</div><div class="p-rate">₹12/kg</div></div>
-          <div class="produce-option" onclick="toggleProduce(this,'Brinjal',5)"><span class="p-emoji">🍆</span><div class="p-name">Brinjal</div><div class="p-rate">₹5/kg</div></div>
-          <div class="produce-option" onclick="toggleProduce(this,'Onions',10)"><span class="p-emoji">🧅</span><div class="p-name">Onions</div><div class="p-rate">₹10/kg</div></div>
-          <div class="produce-option" onclick="toggleProduce(this,'Beans',14)"><span class="p-emoji">🫘</span><div class="p-name">Beans</div><div class="p-rate">₹14/kg</div></div>
-          <div class="produce-option" onclick="toggleProduce(this,'Cucumber',6)"><span class="p-emoji">🥒</span><div class="p-name">Cucumber</div><div class="p-rate">₹6/kg</div></div>
-          <div class="produce-option" onclick="toggleProduce(this,'Potato',7)"><span class="p-emoji">🥔</span><div class="p-name">Potato</div><div class="p-rate">₹7/kg</div></div>
-          <div class="produce-option" onclick="toggleProduce(this,'Other',6)"><span class="p-emoji">🥬</span><div class="p-name">Other</div><div class="p-rate">₹6/kg avg</div></div>
+          <div class="produce-option" onclick="toggleProduce(this,'Tomatoes',6)"><span class="p-emoji">🍅</span><div class="p-name" data-lang="veg-tomato">Tomatoes</div><div class="p-rate">₹6/kg</div></div>
+          <div class="produce-option" onclick="toggleProduce(this,'Carrots',8)"><span class="p-emoji">🥕</span><div class="p-name" data-lang="veg-carrot">Carrots</div><div class="p-rate">₹8/kg</div></div>
+          <div class="produce-option" onclick="toggleProduce(this,'Capsicum',12)"><span class="p-emoji">🫑</span><div class="p-name" data-lang="veg-capsicum">Capsicum</div><div class="p-rate">₹12/kg</div></div>
+          <div class="produce-option" onclick="toggleProduce(this,'Brinjal',5)"><span class="p-emoji">🍆</span><div class="p-name" data-lang="veg-brinjal">Brinjal</div><div class="p-rate">₹5/kg</div></div>
+          <div class="produce-option" onclick="toggleProduce(this,'Onions',10)"><span class="p-emoji">🧅</span><div class="p-name" data-lang="veg-onion">Onions</div><div class="p-rate">₹10/kg</div></div>
+          <div class="produce-option" onclick="toggleProduce(this,'Beans',14)"><span class="p-emoji">🫘</span><div class="p-name" data-lang="veg-beans">Beans</div><div class="p-rate">₹14/kg</div></div>
+          <div class="produce-option" onclick="toggleProduce(this,'Cucumber',6)"><span class="p-emoji">🥒</span><div class="p-name" data-lang="veg-cucumber">Cucumber</div><div class="p-rate">₹6/kg</div></div>
+          <div class="produce-option" onclick="toggleProduce(this,'Potato',7)"><span class="p-emoji">🥔</span><div class="p-name" data-lang="veg-potato">Potato</div><div class="p-rate">₹7/kg</div></div>
+          <div class="produce-option" onclick="toggleProduce(this,'Other',6)"><span class="p-emoji">🥬</span><div class="p-name" data-lang="veg-other">Other</div><div class="p-rate">₹6/kg</div></div>
         </div>
       </div>
-      <div class="form-group">
-        <label>Total Quantity (kg)</label>
-        <div class="qty-input-wrap"><input type="number" id="quantity" placeholder="e.g. 50" min="5" oninput="updateEarnings()"/><span class="qty-unit">kg</span></div>
+
+      <div class="form-group" style="margin-top:16px;">
+        <label data-lang="label-quantity">Total Quantity (kg)</label>
+        <input type="number" id="quantity" data-lang-ph="ph-quantity" placeholder="e.g. 50" oninput="updateEarnings()"/>
       </div>
+
       <div class="form-group">
-        <label>Why was it rejected? (optional)</label>
-        <select id="rejectReason">
-          <option value="">Select reason</option>
-          <option>Odd shape / crooked</option><option>Too small / undersized</option>
-          <option>Surface blemishes</option><option>Mixed size batch</option>
-          <option>Overproduction / surplus</option><option>Other</option>
-        </select>
+        <label data-lang="label-address">Farm Address for Pickup</label>
+        <textarea id="farmAddress" data-lang-ph="ph-address" placeholder="e.g. Near water tank, Mulbagal road, opposite school"></textarea>
       </div>
-      <div class="form-actions">
-        <button class="btn btn-back" onclick="prevStep(0)">← Back</button>
-        <button class="btn btn-primary" onclick="nextStep(2)">Next: Confirm →</button>
-      </div>
-    </div>
- 
-    <!-- Step 3 -->
-    <div class="form-section" id="step2">
-      <h2>Confirm your listing</h2>
-      <p class="sub">Review your details. A coordinator will confirm your Thursday pickup over WhatsApp by Wednesday evening.</p>
-      <div id="confirmSummary" style="background:var(--cream-dark);border-radius:14px;padding:24px;margin-bottom:28px;"></div>
-      <div class="error-msg" id="errorMsg">Something went wrong. Please try again.</div>
-      <div class="form-group"><label>Farm Address for Pickup</label><textarea id="farmAddress" placeholder="e.g. Near the water tank, Mulbagal road, opposite government school"></textarea></div>
+
       <div class="form-group">
-        <label>Preferred Payment Method</label>
+        <label data-lang="label-payment">Payment Method</label>
         <select id="paymentMethod">
           <option>UPI (GPay / PhonePe / Paytm)</option>
           <option>Bank Transfer (NEFT)</option>
           <option>Cash on Pickup</option>
         </select>
       </div>
+
       <div class="form-actions">
-        <button class="btn btn-back" onclick="prevStep(1)">← Back</button>
-        <button class="btn btn-primary" id="submitBtn" onclick="submitForm()">Submit Listing ✓</button>
+        <button class="btn btn-back" onclick="prevStep(0)" data-lang="btn-back">← Back</button>
+        <button class="btn btn-primary" onclick="nextStep(2)" data-lang="btn-next-review">Review & Confirm →</button>
       </div>
     </div>
- 
-    <!-- Success -->
-    <div class="success-screen" id="successScreen">
-      <div class="success-icon">✓</div>
-      <h2>You're listed!</h2>
-      <p>Your produce has been saved to our database. The coordinator will send you a WhatsApp confirmation by Wednesday evening with pickup time.</p>
-      <div class="reg-id"><span>Your Registration ID</span><span id="regIdDisplay">UB-F-0000</span></div>
-      <a id="whatsappBtn" class="wa-btn" href="#" target="_blank">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Message coordinator on WhatsApp
-      </a>
-      <div style="margin-top:24px;"><a href="index.html" style="color:var(--muted);font-size:0.85rem;text-decoration:none;">← Back to homepage</a></div>
+
+    <!-- ═══ STEP 2 — Review ═══ -->
+    <div class="form-section" id="step2">
+      <h2 data-lang="heading-review">Review & confirm</h2>
+      <p class="sub" data-lang="sub-review">Check the details before saving.</p>
+      <div id="confirmSummary" style="background:var(--cream-dark);border-radius:14px;padding:24px;margin-bottom:28px;"></div>
+      <div class="form-actions">
+        <button class="btn btn-back" onclick="prevStep(1)" data-lang="btn-back">← Back</button>
+        <button class="btn btn-primary" id="submitBtn" onclick="submitForm()" data-lang="btn-submit">✓ Register Farmer</button>
+      </div>
     </div>
-  </div>
-</div>
- 
+
+    <!-- ═══ SUCCESS SCREEN ═══ -->
+    <div class="success-screen" id="successScreen">
+      <div class="confirm-card">
+        <h2 data-lang="confirm-title">✅ Farmer Registered!</h2>
+        <div class="reg-id-box">
+          <span class="reg-id-label" data-lang="reg-id-label">Registration ID</span>
+          <span class="reg-id-value" id="regIdDisplay">UB-F-0000</span>
+        </div>
+        <div class="confirm-row"><span class="c-label" data-lang="col-farmer">Farmer</span><span class="c-value" id="cName">—</span></div>
+        <div class="confirm-row"><span class="c-label" data-lang="label-phone">Phone</span><span class="c-value" id="cPhone">—</span></div>
+        <div class="confirm-row"><span class="c-label" data-lang="label-village">Location</span><span class="c-value" id="cLocation">—</span></div>
+        <div class="confirm-row"><span class="c-label" data-lang="label-produce">Produce</span><span class="c-value" id="cProduce">—</span></div>
+        <div class="confirm-row"><span class="c-label" data-lang="label-quantity">Quantity</span><span class="c-value" id="cQty">—</span></div>
+        <div class="confirm-row"><span class="c-label" data-lang="confirm-earnings">Thursday Earnings</span><span class="c-value big" id="cEarnings">—</span></div>
+      </div>
+
+      <div class="msg-section">
+        <h3 data-lang="confirm-sms-label">📱 Send confirmation to farmer</h3>
+        <div class="msg-box" id="msgBox"></div>
+        <button class="copy-btn" id="copyBtn" onclick="copyMsg()" data-lang="btn-copy">📋 Copy message</button>
+        <br>
+        <button class="send-sms-btn" onclick="sendSMS()" data-lang="btn-sms">📲 Send SMS to Farmer</button>
+        <a class="send-wa-btn" id="waLink" href="#" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span data-lang="btn-whatsapp">Send WhatsApp to Farmer</span>
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="dashboard.html" data-lang="link-dashboard">→ Open Dashboard</a>
+        <a href="farmer.html" data-lang="link-another">+ Register another farmer</a>
+      </div>
+    </div>
+
+  </div><!-- end right-panel -->
+</div><!-- end page-layout -->
+
 <script>
-  const API = 'http://localhost:4000';
+  const API = 'https://monitor-stir-pleat.ngrok-free.dev';
   let currentStep = 0;
   let selectedProduce = [];
- 
+  let submittedData = {};
+
   function toggleProduce(el, name, rate) {
     el.classList.toggle('selected');
     if (el.classList.contains('selected')) selectedProduce.push({ name, rate });
     else selectedProduce = selectedProduce.filter(p => p.name !== name);
     updateEarnings();
   }
- 
+
   function updateEarnings() {
     const qty = parseInt(document.getElementById('quantity').value) || 0;
-    if (qty === 0 || selectedProduce.length === 0) {
+    if (!qty || !selectedProduce.length) {
       document.getElementById('earningsDisplay').textContent = '₹ —';
-      document.getElementById('gainDisplay').textContent = 'Enter quantity →';
+      document.getElementById('gainDisplay').textContent = translations[currentLang]['ep-enter'] || 'Enter quantity →';
       return;
     }
-    const avgRate = selectedProduce.reduce((s, p) => s + p.rate, 0) / selectedProduce.length;
-    const net = Math.max(0, Math.round(qty * avgRate) - 20);
+    const avg = selectedProduce.reduce((s, p) => s + p.rate, 0) / selectedProduce.length;
+    const net = Math.max(0, Math.round(qty * avg) - 20);
     document.getElementById('earningsDisplay').textContent = '₹' + net.toLocaleString('en-IN');
     document.getElementById('gainDisplay').textContent = '+₹' + net.toLocaleString('en-IN') + ' vs ₹0 mandi';
   }
- 
+
   function nextStep(to) {
     if (to === 1) {
-      const name = document.getElementById('farmerName').value.trim();
-      const phone = document.getElementById('farmerPhone').value.trim();
-      const village = document.getElementById('farmerVillage').value.trim();
+      const name     = document.getElementById('farmerName').value.trim();
+      const phone    = document.getElementById('farmerPhone').value.trim();
+      const village  = document.getElementById('farmerVillage').value.trim();
       const district = document.getElementById('farmerDistrict').value;
-      if (!name || !phone || !village || !district) { alert('Please fill in all fields.'); return; }
-      if (phone.length !== 10) { alert('Please enter a valid 10-digit phone number.'); return; }
+      if (!name || !phone || !village || !district) { alert('Please fill all fields.'); return; }
+      if (phone.length !== 10) { alert('Enter a valid 10-digit number.'); return; }
     }
     if (to === 2) {
-      if (selectedProduce.length === 0) { alert('Please select at least one produce type.'); return; }
+      if (!selectedProduce.length) { alert('Select at least one produce.'); return; }
       const qty = document.getElementById('quantity').value;
-      if (!qty || parseInt(qty) < 5) { alert('Please enter a valid quantity (minimum 5 kg).'); return; }
+      if (!qty || parseInt(qty) < 5) { alert('Enter valid quantity (min 5 kg).'); return; }
+      if (!document.getElementById('farmAddress').value.trim()) { alert('Enter farm address for pickup.'); return; }
       buildSummary();
     }
     document.getElementById('step' + currentStep).classList.remove('active');
-    document.getElementById('dot' + currentStep).classList.remove('active');
-    document.getElementById('dot' + currentStep).classList.add('done');
+    document.getElementById('dot'  + currentStep).classList.remove('active');
+    document.getElementById('dot'  + currentStep).classList.add('done');
     currentStep = to;
     document.getElementById('step' + currentStep).classList.add('active');
-    document.getElementById('dot' + currentStep).classList.add('active');
+    document.getElementById('dot'  + currentStep).classList.add('active');
   }
- 
+
   function prevStep(to) {
     document.getElementById('step' + currentStep).classList.remove('active');
-    document.getElementById('dot' + currentStep).classList.remove('active');
+    document.getElementById('dot'  + currentStep).classList.remove('active');
     currentStep = to;
     document.getElementById('step' + currentStep).classList.add('active');
-    document.getElementById('dot' + currentStep).classList.add('active');
-    document.getElementById('dot' + currentStep).classList.remove('done');
+    document.getElementById('dot'  + currentStep).classList.add('active');
+    document.getElementById('dot'  + currentStep).classList.remove('done');
   }
- 
+
   function buildSummary() {
-    const name = document.getElementById('farmerName').value;
-    const phone = document.getElementById('farmerPhone').value;
-    const village = document.getElementById('farmerVillage').value;
+    const name     = document.getElementById('farmerName').value;
+    const phone    = document.getElementById('farmerPhone').value;
+    const village  = document.getElementById('farmerVillage').value;
     const district = document.getElementById('farmerDistrict').value;
-    const qty = document.getElementById('quantity').value;
-    const avgRate = selectedProduce.reduce((s, p) => s + p.rate, 0) / selectedProduce.length;
-    const earnings = Math.max(0, Math.round(qty * avgRate) - 20);
+    const qty      = document.getElementById('quantity').value;
+    const avg      = selectedProduce.reduce((s, p) => s + p.rate, 0) / selectedProduce.length;
+    const earnings = Math.max(0, Math.round(qty * avg) - 20);
     document.getElementById('confirmSummary').innerHTML = `
       <div style="display:grid;gap:12px;">
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem;">Farmer</span><strong>${name}</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem;">Phone</span><strong>+91 ${phone}</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem;">Location</span><strong>${village}, ${district}</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem;">Produce</span><strong>${selectedProduce.map(p=>p.name).join(', ')}</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem;">Quantity</span><strong>${qty} kg</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem">Farmer</span><strong>${name}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem">Phone</span><strong>+91 ${phone}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem">Location</span><strong>${village}, ${district}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem">Produce</span><strong>${selectedProduce.map(p => p.name).join(', ')}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem">Quantity</span><strong>${qty} kg</strong></div>
         <div style="border-top:1px solid rgba(139,69,19,0.15);padding-top:12px;display:flex;justify-content:space-between;">
-          <span style="color:var(--muted);font-size:0.85rem;">Estimated earnings</span>
-          <strong style="color:var(--leaf);font-family:'Fraunces',serif;font-size:1.2rem;">₹${earnings.toLocaleString('en-IN')}</strong>
+          <span style="color:var(--muted);font-size:0.85rem">Thursday earnings</span>
+          <strong style="color:var(--leaf);font-family:'Fraunces',serif;font-size:1.2rem">₹${earnings.toLocaleString('en-IN')}</strong>
         </div>
       </div>`;
   }
- 
+
   async function submitForm() {
-    const address = document.getElementById('farmAddress').value.trim();
-    if (!address) { alert('Please enter your farm address for pickup.'); return; }
- 
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
     btn.textContent = 'Saving...';
- 
-    const name = document.getElementById('farmerName').value;
-    const phone = document.getElementById('farmerPhone').value;
-    const village = document.getElementById('farmerVillage').value;
+    const name     = document.getElementById('farmerName').value;
+    const phone    = document.getElementById('farmerPhone').value;
+    const village  = document.getElementById('farmerVillage').value;
     const district = document.getElementById('farmerDistrict').value;
-    const qty = parseInt(document.getElementById('quantity').value);
-    const payment = document.getElementById('paymentMethod').value;
-    const avgRate = selectedProduce.reduce((s, p) => s + p.rate, 0) / selectedProduce.length;
-    const earnings = Math.max(0, Math.round(qty * avgRate) - 20);
-    const regId = 'UB-F-' + Date.now().toString().slice(-4);
- 
+    const qty      = parseInt(document.getElementById('quantity').value);
+    const address  = document.getElementById('farmAddress').value;
+    const payment  = document.getElementById('paymentMethod').value;
+    const avg      = selectedProduce.reduce((s, p) => s + p.rate, 0) / selectedProduce.length;
+    const earnings = Math.max(0, Math.round(qty * avg) - 20);
+    const regId    = 'UB-F-' + Date.now().toString().slice(-4);
+    submittedData  = { name, phone, village, district, qty, earnings, regId, produce: selectedProduce.map(p => p.name).join(', ') };
     try {
       const res = await fetch(`${API}/api/farmers`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          reg_id: regId,
-          name, phone, village, district,
-          produce: selectedProduce.map(p => p.name).join(', '),
-          quantity: qty,
-          earnings,
-          address,
-          payment_method: payment,
-          status: 'new'
-        })
+        body: JSON.stringify({ reg_id: regId, name, phone, village, district, produce: selectedProduce.map(p => p.name).join(', '), quantity: qty, earnings, address, payment_method: payment, status: 'new' })
       });
- 
-      if (!res.ok) throw new Error('Server error');
- 
-      // Show success
-      document.getElementById('step2').classList.remove('active');
-      document.getElementById('successScreen').classList.add('show');
-      document.getElementById('regIdDisplay').textContent = regId;
-      const msg = encodeURIComponent(`Hi! I'm ${name} from ${village}, ${district}. I've listed ${qty}kg of ${selectedProduce.map(p=>p.name).join(', ')} on The Ugly Box. My registration ID is ${regId}. Please confirm my Thursday pickup!`);
-      document.getElementById('whatsappBtn').href = `https://wa.me/919999999999?text=${msg}`;
- 
-    } catch (err) {
-      document.getElementById('errorMsg').textContent = 'Could not save. Make sure the backend server is running.';
-      document.getElementById('errorMsg').classList.add('show');
+      if (!res.ok) throw new Error();
+      showSuccess();
+    } catch (e) {
+      alert('Could not save. Make sure the backend server is running.');
       btn.disabled = false;
-      btn.textContent = 'Submit Listing ✓';
+      btn.textContent = '✓ Register Farmer';
     }
+  }
+
+  function showSuccess() {
+    const d = submittedData;
+    document.getElementById('regIdDisplay').textContent = d.regId;
+    document.getElementById('cName').textContent        = d.name;
+    document.getElementById('cPhone').textContent       = '+91 ' + d.phone;
+    document.getElementById('cLocation').textContent    = d.village + ', ' + d.district;
+    document.getElementById('cProduce').textContent     = d.produce;
+    document.getElementById('cQty').textContent         = d.qty + ' kg';
+    document.getElementById('cEarnings').textContent    = '₹' + d.earnings.toLocaleString('en-IN');
+    const msg = `Hi ${d.name}!\n\nYour produce has been registered with The Ugly Box.\n\nProduce: ${d.produce}\nQuantity: ${d.qty} kg\nYour earnings: ₹${d.earnings}\nPickup: Thursday morning\n\nOur truck will come to your farm. Stay ready!\n\n- The Ugly Box Coordinator\nID: ${d.regId}`;
+    document.getElementById('msgBox').textContent       = msg;
+    document.getElementById('msgBox').dataset.msg       = msg;
+    document.getElementById('waLink').href              = `https://wa.me/91${d.phone}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('successScreen').classList.add('show');
+  }
+
+  function sendSMS() {
+    const msg = document.getElementById('msgBox').dataset.msg;
+    window.location.href = `sms:${submittedData.phone}?body=${encodeURIComponent(msg)}`;
+  }
+
+  function copyMsg() {
+    navigator.clipboard.writeText(document.getElementById('msgBox').dataset.msg).then(() => {
+      const b = document.getElementById('copyBtn');
+      b.textContent = '✓ Copied!';
+      b.classList.add('copied');
+      setTimeout(() => { b.textContent = '📋 Copy message'; b.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  // ══════════════════════════════════════════
+  // LANGUAGE SYSTEM
+  // ══════════════════════════════════════════
+  const translations = {
+    en: {
+      "page-title":         "Farmer Portal — The Ugly Box",
+      "heading-main":       "Farmer details",
+      "subheading":         "Fill this while talking to the farmer on the phone. Once registered, send them an SMS or WhatsApp confirmation.",
+      "subheading-form":    "Fill this while talking to the farmer on the phone.",
+      "ep-title":           "Farmer's Thursday Earnings",
+      "ep-mandi":           "Mandi rejection",
+      "ep-uglybox":         "The Ugly Box",
+      "ep-gain":            "Farmer's gain",
+      "ep-enter":           "Enter quantity →",
+      "label-name":         "Farmer's Full Name",
+      "label-phone":        "Mobile Number",
+      "label-village":      "Village / Taluk",
+      "label-district":     "District",
+      "label-select-produce":"Select Produce (tap to select)",
+      "label-quantity":     "Total Quantity (kg)",
+      "label-address":      "Farm Address for Pickup",
+      "label-payment":      "Payment Method",
+      "label-produce":      "Produce",
+      "ph-name":            "e.g. Ramesh Kumar",
+      "ph-phone":           "10-digit mobile number",
+      "ph-village":         "e.g. Mulbagal, Kolar",
+      "ph-quantity":        "e.g. 50",
+      "ph-address":         "e.g. Near water tank, Mulbagal road",
+      "btn-next-produce":   "Next: Produce Details →",
+      "btn-next-review":    "Review & Confirm →",
+      "btn-back":           "← Back",
+      "btn-submit":         "✓ Register Farmer",
+      "btn-sms":            "📲 Send SMS to Farmer",
+      "btn-whatsapp":       "Send WhatsApp to Farmer",
+      "btn-copy":           "📋 Copy message",
+      "heading-produce":    "What produce?",
+      "sub-produce":        "Select vegetables and enter total quantity.",
+      "heading-review":     "Review & confirm",
+      "sub-review":         "Check the details before saving.",
+      "confirm-title":      "✅ Farmer Registered!",
+      "reg-id-label":       "Registration ID",
+      "confirm-earnings":   "Thursday Earnings",
+      "confirm-sms-label":  "📱 Send confirmation to farmer",
+      "col-farmer":         "Farmer",
+      "link-dashboard":     "→ Open Dashboard",
+      "link-another":       "+ Register another farmer",
+      "veg-tomato":         "Tomatoes",
+      "veg-carrot":         "Carrots",
+      "veg-capsicum":       "Capsicum",
+      "veg-brinjal":        "Brinjal",
+      "veg-onion":          "Onions",
+      "veg-beans":          "Beans",
+      "veg-cucumber":       "Cucumber",
+      "veg-potato":         "Potato",
+      "veg-other":          "Other",
+    },
+    kn: {
+      "page-title":         "ರೈತ ಪೋರ್ಟಲ್ — ದಿ ಅಗ್ಲಿ ಬಾಕ್ಸ್",
+      "heading-main":       "ರೈತರ ವಿವರಗಳು",
+      "subheading":         "ರೈತರ ಜೊತೆ ಫೋನ್‌ನಲ್ಲಿ ಮಾತನಾಡುತ್ತಾ ಈ ಫಾರ್ಮ್ ತುಂಬಿಸಿ.",
+      "subheading-form":    "ರೈತರ ಜೊತೆ ಫೋನ್‌ನಲ್ಲಿ ಮಾತನಾಡುತ್ತಾ ತುಂಬಿಸಿ.",
+      "ep-title":           "ರೈತರ ಗುರುವಾರದ ಗಳಿಕೆ",
+      "ep-mandi":           "ಮಂಡಿ ತಿರಸ್ಕಾರ",
+      "ep-uglybox":         "ದಿ ಅಗ್ಲಿ ಬಾಕ್ಸ್",
+      "ep-gain":            "ರೈತರ ಲಾಭ",
+      "ep-enter":           "ಪ್ರಮಾಣ ನಮೂದಿಸಿ →",
+      "label-name":         "ರೈತರ ಪೂರ್ಣ ಹೆಸರು",
+      "label-phone":        "ಮೊಬೈಲ್ ನಂಬರ್",
+      "label-village":      "ಗ್ರಾಮ / ತಾಲೂಕು",
+      "label-district":     "ಜಿಲ್ಲೆ",
+      "label-select-produce":"ತರಕಾರಿ ಆಯ್ಕೆ ಮಾಡಿ (ಟ್ಯಾಪ್ ಮಾಡಿ)",
+      "label-quantity":     "ಒಟ್ಟು ಪ್ರಮಾಣ (ಕೆಜಿ)",
+      "label-address":      "ಸಂಗ್ರಹಕ್ಕಾಗಿ ಜಮೀನಿನ ವಿಳಾಸ",
+      "label-payment":      "ಪಾವತಿ ವಿಧ",
+      "label-produce":      "ತರಕಾರಿ",
+      "ph-name":            "ಉದಾ: ರಮೇಶ್ ಕುಮಾರ್",
+      "ph-phone":           "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್",
+      "ph-village":         "ಉದಾ: ಮುಳಬಾಗಲು, ಕೋಲಾರ",
+      "ph-quantity":        "ಉದಾ: 50",
+      "ph-address":         "ಉದಾ: ನೀರಿನ ತೊಟ್ಟಿ ಹತ್ತಿರ, ಮುಳಬಾಗಲು ರಸ್ತೆ",
+      "btn-next-produce":   "ಮುಂದೆ: ತರಕಾರಿ ವಿವರ →",
+      "btn-next-review":    "ಪರಿಶೀಲಿಸಿ ದೃಢಪಡಿಸಿ →",
+      "btn-back":           "← ಹಿಂದೆ",
+      "btn-submit":         "✓ ರೈತರನ್ನು ನೋಂದಾಯಿಸಿ",
+      "btn-sms":            "📲 ರೈತರಿಗೆ SMS ಕಳುಹಿಸಿ",
+      "btn-whatsapp":       "ರೈತರಿಗೆ WhatsApp ಕಳುಹಿಸಿ",
+      "btn-copy":           "📋 ಸಂದೇಶ ನಕಲಿಸಿ",
+      "heading-produce":    "ಯಾವ ತರಕಾರಿ?",
+      "sub-produce":        "ತರಕಾರಿ ಆಯ್ಕೆ ಮಾಡಿ ಮತ್ತು ಒಟ್ಟು ಪ್ರಮಾಣ ನಮೂದಿಸಿ.",
+      "heading-review":     "ಪರಿಶೀಲಿಸಿ ದೃಢಪಡಿಸಿ",
+      "sub-review":         "ಉಳಿಸುವ ಮೊದಲು ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+      "confirm-title":      "✅ ರೈತರು ನೋಂದಾಯಿಸಲ್ಪಟ್ಟರು!",
+      "reg-id-label":       "ನೋಂದಣಿ ಐಡಿ",
+      "confirm-earnings":   "ಗುರುವಾರದ ಗಳಿಕೆ",
+      "confirm-sms-label":  "📱 ರೈತರಿಗೆ ದೃಢೀಕರಣ ಕಳುಹಿಸಿ",
+      "col-farmer":         "ರೈತ",
+      "link-dashboard":     "→ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ",
+      "link-another":       "+ ಇನ್ನೊಬ್ಬ ರೈತರನ್ನು ನೋಂದಾಯಿಸಿ",
+      "veg-tomato":         "ಟೊಮೇಟೊ",
+      "veg-carrot":         "ಕ್ಯಾರೆಟ್",
+      "veg-capsicum":       "ಕ್ಯಾಪ್ಸಿಕಮ್",
+      "veg-brinjal":        "ಬದನೆಕಾಯಿ",
+      "veg-onion":          "ಈರುಳ್ಳಿ",
+      "veg-beans":          "ಅವರೆಕಾಳು",
+      "veg-cucumber":       "ಸೌತೆಕಾಯಿ",
+      "veg-potato":         "ಆಲೂಗಡ್ಡೆ",
+      "veg-other":          "ಇತರೆ",
+    }
+  };
+
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-kn').classList.toggle('active', lang === 'kn');
+    const t = translations[lang];
+    if (t['page-title']) document.title = t['page-title'];
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      const key = el.getAttribute('data-lang');
+      if (t[key]) el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-lang-ph]').forEach(el => {
+      const key = el.getAttribute('data-lang-ph');
+      if (t[key]) el.placeholder = t[key];
+    });
   }
 </script>
 </body>
